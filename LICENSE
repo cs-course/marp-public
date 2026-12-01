@@ -1,0 +1,10 @@
+本仓库为 cs-courses 主仓库的 GitHub Pages 发布产物，内容许可随主仓库分层适用：
+
+- 幻灯片正文、自绘图表等教学内容：CC BY 4.0
+  （全文见主仓库 LICENSE-CC-BY-4.0.txt）
+- 构建脚本等源代码：Apache-2.0
+  （全文见主仓库 LICENSE）
+- 第三方论文图、照片、地图、书封等素材：不在上述许可范围内
+  （见主仓库 THIRD-PARTY-NOTICES.md）
+
+转载请注明出处：华中科技大学 施展 / cs-courses，并保留原始素材的来源标注。
