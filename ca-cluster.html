@@ -1,0 +1,1071 @@
+<!DOCTYPE html><html lang="en-US"><head><title>计算机系统结构</title><meta property="og:title" content="计算机系统结构"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>@media screen{body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{appearance:none;background-color:initial;border:0;color:inherit;cursor:pointer;font-size:inherit;opacity:.8;outline:none;padding:0;transition:opacity .2s linear;-webkit-tap-highlight-color:transparent}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:disabled{cursor:not-allowed;opacity:.15!important}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover{opacity:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:active{opacity:.6}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:not(:disabled){transition:none}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-prev{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNNjggOTAgMjggNTBsNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-next{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJtMzIgOTAgNDAtNDAtNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen]{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNNDAgNzBIMjBWNTBtMjAgMEwyMCA3MG00MC00MGgyMHYyMG0tMjAgMCAyMC0yMCIgY2xhc3M9ImEiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNMjAgNTBoMjB2MjBtLTIwIDAgMjAtMjBtNDAgMEg2MFYzMG0yMCAwTDYwIDUwIiBjbGFzcz0iYSIvPjwvc3ZnPg==")}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter]{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNODcuOCA0Ny41Qzg5IDUwIDg3LjcgNTIgODUgNTJIMzVhOC43IDguNyAwIDAgMS03LjItNC41bC0xNS42LTMxQzExIDE0IDEyLjIgMTIgMTUgMTJoNTBhOC44IDguOCAwIDAgMSA3LjIgNC41ek02MCA1MnYzNm0tMTAgMGgyME00NSA0MmgyMCIvPjwvc3ZnPg==") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-bigger{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODBNNTIgOTBWMTAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-smaller{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}}@keyframes __bespoke_marp_transition_reduced_outgoing__{0%{opacity:1}to{opacity:0}}@keyframes __bespoke_marp_transition_reduced_incoming__{0%{mix-blend-mode:plus-lighter;opacity:0}to{mix-blend-mode:plus-lighter;opacity:1}}.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none;transition:none}@media screen{::view-transition-group(*){animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-timing-function:ease}::view-transition-new(*),::view-transition-old(*){animation-delay:0s;animation-direction:var(--marp-bespoke-transition-animation-direction,normal);animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-fill-mode:both;animation-name:var(--marp-bespoke-transition-animation-name,var(--marp-bespoke-transition-animation-name-fallback,__bespoke_marp_transition_no_animation__));mix-blend-mode:normal}::view-transition-old(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_outgoing__;animation-timing-function:ease}::view-transition-new(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_incoming__;animation-timing-function:ease}::view-transition-new(root),::view-transition-old(root){animation-timing-function:linear}::view-transition-new(__bespoke_marp_transition_osc__),::view-transition-old(__bespoke_marp_transition_osc__){animation-duration:0s!important;animation-name:__bespoke_marp_transition_osc__!important}::view-transition-new(__bespoke_marp_transition_osc__){opacity:0!important}.bespoke-marp-transition-warming-up::view-transition-group(*),.bespoke-marp-transition-warming-up::view-transition-new(*),.bespoke-marp-transition-warming-up::view-transition-old(*){animation-play-state:paused!important}body,html{height:100%;margin:0}body{background:#000;overflow:hidden}svg.bespoke-marp-slide{content-visibility:hidden;opacity:0;pointer-events:none;z-index:-1}svg.bespoke-marp-slide:not(.bespoke-marp-active) *{view-transition-name:none!important}svg.bespoke-marp-slide.bespoke-marp-active{content-visibility:visible;opacity:1;pointer-events:auto;z-index:0}svg.bespoke-marp-slide.bespoke-marp-active.bespoke-marp-active-ready *{animation-name:__bespoke_marp__!important}@supports not (content-visibility:hidden){svg.bespoke-marp-slide[data-bespoke-marp-load=hideable]{display:none}svg.bespoke-marp-slide[data-bespoke-marp-load=hideable].bespoke-marp-active{display:block}}}@media screen and (prefers-reduced-motion:reduce){svg.bespoke-marp-slide *{view-transition-name:none!important}}@media screen{[data-bespoke-marp-fragment=inactive]{visibility:hidden}body[data-bespoke-view=""] .bespoke-marp-parent,body[data-bespoke-view=next] .bespoke-marp-parent{inset:0;position:absolute}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc{background:#000000a6;border-radius:7px;bottom:50px;color:#fff;contain:paint;display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;left:50%;line-height:0;opacity:1;padding:12px;position:absolute;touch-action:manipulation;transform:translateX(-50%);transition:opacity .2s linear;-webkit-user-select:none;user-select:none;white-space:nowrap;will-change:transform;z-index:1;view-transition-name:__bespoke_marp_transition_osc__}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>*,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>*{margin-left:6px}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>:first-child,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>:first-child{margin-left:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span{opacity:.8}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page]{display:inline-block;min-width:140px;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev]{height:32px;line-height:32px;width:32px}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive{cursor:none}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc{opacity:0;pointer-events:none}body[data-bespoke-view=""] svg.bespoke-marp-slide,body[data-bespoke-view=next] svg.bespoke-marp-slide{height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent{background:#222;display:flex;height:5px;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent+.bespoke-marp-parent{top:5px}body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar{background:#0288d1;flex:0 0 0;transition:flex-basis .2s cubic-bezier(0,1,1,1)}body[data-bespoke-view=next]{background:#0000}body[data-bespoke-view=presenter]{background:#161616}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container{display:grid;font-family:Helvetica,Arial,sans-serif;grid-template:"current dragbar next" minmax(140px,1fr) "current dragbar note" 2fr "info    dragbar note" 3em;grid-template-columns:minmax(3px,var(--bespoke-marp-presenter-split-ratio,66%)) 0 minmax(3px,1fr);height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent{grid-area:current;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide{height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide.bespoke-marp-active{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container{background:#0288d1;cursor:col-resize;grid-area:dragbar;margin-left:-3px;opacity:0;position:relative;transition:opacity .4s linear .1s;width:6px;z-index:10}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container:hover{opacity:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container.active{opacity:1;transition-delay:0s}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container{background:#222;cursor:pointer;display:none;grid-area:next;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container iframe.bespoke-marp-presenter-next{background:#0000;border:0;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container{background:#222;color:#eee;grid-area:note;position:relative;z-index:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper{display:block;inset:0;position:absolute}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons{background:#000000a6;border-radius:4px;bottom:0;display:flex;gap:4px;margin:12px;opacity:0;padding:6px;pointer-events:none;position:absolute;right:0;transition:opacity .2s linear}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons:focus-within,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper:focus-within+.bespoke-marp-presenter-note-buttons,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container:hover .bespoke-marp-presenter-note-buttons{opacity:1;pointer-events:auto}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note{box-sizing:border-box;font-size:calc(1.1em*var(--bespoke-marp-note-font-scale, 1));height:calc(100% - 40px);margin:20px;overflow:auto;padding-right:3px;white-space:pre-wrap;width:calc(100% - 40px);word-wrap:break-word;scrollbar-color:#eeeeee80 #0000;scrollbar-width:thin}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar{width:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-track{background:#0000}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-thumb{background:#eeeeee80;border-radius:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note:empty{pointer-events:none}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:first-child{margin-top:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:last-child{margin-bottom:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container{align-items:center;box-sizing:border-box;color:#eee;display:flex;flex-wrap:nowrap;grid-area:info;justify-content:center;overflow:hidden;padding:0 10px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{box-sizing:border-box;display:block;padding:0 10px;white-space:nowrap;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page{order:2;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page .bespoke-marp-presenter-info-page-text{display:inline-block;min-width:120px;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time{color:#999;order:1;text-align:left}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{color:#999;order:3;text-align:right}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer:hover{cursor:pointer}}@media print{.bespoke-marp-presenter-info-container,.bespoke-marp-presenter-next-container,.bespoke-marp-presenter-note-container{display:none}}</style><style>@charset "UTF-8";@import "https://fonts.bunny.net/css?family=Lato:400,900|Roboto+Mono:400,700&display=swap";div#\:\$p > svg > foreignObject > section{width:1280px;height:720px;box-sizing:border-box;overflow:hidden;position:relative;scroll-snap-align:center center;-webkit-text-size-adjust:100%;text-size-adjust:100%}div#\:\$p > svg > foreignObject > section::after{bottom:0;content:attr(data-marpit-pagination);padding:inherit;pointer-events:none;position:absolute;right:0}div#\:\$p > svg > foreignObject > section:not([data-marpit-pagination])::after{display:none}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1){font-size:2em;margin-block:0.67em}div#\:\$p > svg > foreignObject > section video::-webkit-media-controls{will-change:transform}@page {size:1280px 720px;margin:0}@media print{html, body{background-color:#fff;margin:0;page-break-inside:avoid;break-inside:avoid-page}div#\:\$p > svg > foreignObject > section{page-break-before:always;break-before:page}div#\:\$p > svg > foreignObject > section, div#\:\$p > svg > foreignObject > section *{-webkit-print-color-adjust:exact!important;animation-delay:0s!important;animation-duration:0s!important;color-adjust:exact!important;print-color-adjust:exact!important;transition:none!important}div#\:\$p > svg[data-marpit-svg]{display:block;height:100vh;width:100vw}}div#\:\$p > svg > foreignObject > :where(section){container-type:size}div#\:\$p > svg > foreignObject > section img[data-marp-twemoji]{background:transparent;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em;width:1em}/*!
+ * Marp / Marpit Gaia theme.
+ *
+ * @theme gaia
+ * @author Yuki Hattori
+ *
+ * @auto-scaling true
+ * @size 16:9 1280px 720px
+ * @size 4:3 960px 720px
+ */div#\:\$p > svg > foreignObject > section :is(pre, marp-pre) code.hljs{display:block;overflow-x:auto;padding:1em}div#\:\$p > svg > foreignObject > section code.hljs{padding:3px 5px}div#\:\$p > svg > foreignObject > section .hljs{background:#000;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-comment,div#\:\$p > svg > foreignObject > section .hljs-quote{color:#aeaeae;font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-keyword,div#\:\$p > svg > foreignObject > section .hljs-selector-tag,div#\:\$p > svg > foreignObject > section .hljs-type{color:#e28964}div#\:\$p > svg > foreignObject > section .hljs-string{color:#65b042}div#\:\$p > svg > foreignObject > section .hljs-subst{color:#daefa3}div#\:\$p > svg > foreignObject > section .hljs-link,div#\:\$p > svg > foreignObject > section .hljs-regexp{color:#e9c062}div#\:\$p > svg > foreignObject > section .hljs-name,div#\:\$p > svg > foreignObject > section .hljs-section,div#\:\$p > svg > foreignObject > section .hljs-tag,div#\:\$p > svg > foreignObject > section .hljs-title{color:#89bdff}div#\:\$p > svg > foreignObject > section .hljs-class .hljs-title,div#\:\$p > svg > foreignObject > section .hljs-doctag,div#\:\$p > svg > foreignObject > section .hljs-title.class_{text-decoration:underline}div#\:\$p > svg > foreignObject > section .hljs-bullet,div#\:\$p > svg > foreignObject > section .hljs-number,div#\:\$p > svg > foreignObject > section .hljs-symbol{color:#3387cc}div#\:\$p > svg > foreignObject > section .hljs-params,div#\:\$p > svg > foreignObject > section .hljs-template-variable,div#\:\$p > svg > foreignObject > section .hljs-variable{color:#3e87e3}div#\:\$p > svg > foreignObject > section .hljs-attribute{color:#cda869}div#\:\$p > svg > foreignObject > section .hljs-meta{color:#8996a8}div#\:\$p > svg > foreignObject > section .hljs-formula{background-color:#0e2231;color:#f8f8f8;font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-addition{background-color:#253b22;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-deletion{background-color:#420e09;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-selector-class{color:#9b703f}div#\:\$p > svg > foreignObject > section .hljs-selector-id{color:#8b98ab}div#\:\$p > svg > foreignObject > section .hljs-emphasis{font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-strong{font-weight:700}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1),div#\:\$p > svg > foreignObject > section :is(h2, marp-h2),div#\:\$p > svg > foreignObject > section :is(h3, marp-h3),div#\:\$p > svg > foreignObject > section :is(h4, marp-h4),div#\:\$p > svg > foreignObject > section :is(h5, marp-h5),div#\:\$p > svg > foreignObject > section :is(h6, marp-h6){margin:.5em 0 0}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1) strong,div#\:\$p > svg > foreignObject > section :is(h2, marp-h2) strong,div#\:\$p > svg > foreignObject > section :is(h3, marp-h3) strong,div#\:\$p > svg > foreignObject > section :is(h4, marp-h4) strong,div#\:\$p > svg > foreignObject > section :is(h5, marp-h5) strong,div#\:\$p > svg > foreignObject > section :is(h6, marp-h6) strong{font-weight:inherit}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h2, marp-h2)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h3, marp-h3)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h4, marp-h4)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h5, marp-h5)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h6, marp-h6)::part(auto-scaling){max-height:580px}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1){font-size:1.8em}div#\:\$p > svg > foreignObject > section :is(h2, marp-h2){font-size:1.5em}div#\:\$p > svg > foreignObject > section :is(h3, marp-h3){font-size:1.3em}div#\:\$p > svg > foreignObject > section :is(h4, marp-h4){font-size:1.1em}div#\:\$p > svg > foreignObject > section :is(h5, marp-h5){font-size:1em}div#\:\$p > svg > foreignObject > section :is(h6, marp-h6){font-size:.9em}div#\:\$p > svg > foreignObject > section blockquote,div#\:\$p > svg > foreignObject > section p{margin:1em 0 0}div#\:\$p > svg > foreignObject > section ol>li,div#\:\$p > svg > foreignObject > section ul>li{margin:.3em 0 0}div#\:\$p > svg > foreignObject > section ol>li>p,div#\:\$p > svg > foreignObject > section ul>li>p{margin:.6em 0 0}div#\:\$p > svg > foreignObject > section code{display:inline-block;font-family:Roboto Mono,monospace;font-size:.8em;letter-spacing:0;margin:-.1em .15em;padding:.1em .2em;vertical-align:baseline}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre){display:block;margin:1em 0 0;overflow:visible}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre) code{box-sizing:border-box;font-size:.7em;margin:0;min-width:100%;padding:.5em}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre)::part(auto-scaling){max-height:calc(580px - 1em)}div#\:\$p > svg > foreignObject > section blockquote{margin:1em 0 0;padding:0 1em;position:relative}div#\:\$p > svg > foreignObject > section blockquote:after,div#\:\$p > svg > foreignObject > section blockquote:before{content:"“";display:block;font-family:Times New Roman,serif;font-weight:700;position:absolute}div#\:\$p > svg > foreignObject > section blockquote:before{left:0;top:0}div#\:\$p > svg > foreignObject > section blockquote:after{bottom:0;right:0;transform:rotate(180deg)}div#\:\$p > svg > foreignObject > section blockquote>:first-child{margin-top:0}div#\:\$p > svg > foreignObject > section mark{background:transparent}div#\:\$p > svg > foreignObject > section table{border-collapse:collapse;border-spacing:0;margin:1em 0 0}div#\:\$p > svg > foreignObject > section table td,div#\:\$p > svg > foreignObject > section table th{border-style:solid;border-width:1px;padding:.2em .4em}div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header,div#\:\$p > svg > foreignObject > section:after{box-sizing:border-box;font-size:66%;height:70px;line-height:50px;overflow:hidden;padding:10px 25px;position:absolute}div#\:\$p > svg > foreignObject > section:after{--marpit-root-font-size:66%;}div#\:\$p > svg > foreignObject > section header{top:0}div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header{left:0;right:0}div#\:\$p > svg > foreignObject > section footer{bottom:0}div#\:\$p > svg > foreignObject > section{background-color:var(--color-background);background-image:linear-gradient(135deg, hsla(0,0%,53%,0), hsla(0,0%,53%,.02) 50%, hsla(0,0%,100%,0) 0, hsla(0,0%,100%,.05));color:var(--color-foreground);font-family:Lato,Avenir Next,Avenir,Trebuchet MS,Segoe UI,sans-serif;font-size:35px;height:720px;letter-spacing:1.25px;line-height:1.35;padding:70px;width:1280px;word-wrap:break-word;--color-background:#fff8e1;--color-background-stripe:rgba(69,90,100,.1);--color-foreground:#455a64;--color-dimmed:#6a7a7d;--color-highlight:#0288d1;}div#\:\$p > svg > foreignObject > section{--marpit-root-font-size:35px;}div#\:\$p > svg > foreignObject > section:after{bottom:0;font-size:80%;right:0}div#\:\$p > svg > foreignObject > section:after{--marpit-root-font-size:80%;}div#\:\$p > svg > foreignObject > section a,div#\:\$p > svg > foreignObject > section mark{color:var(--color-highlight)}div#\:\$p > svg > foreignObject > section code{background:var(--color-dimmed);color:var(--color-background)}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1) strong,div#\:\$p > svg > foreignObject > section :is(h2, marp-h2) strong,div#\:\$p > svg > foreignObject > section :is(h3, marp-h3) strong,div#\:\$p > svg > foreignObject > section :is(h4, marp-h4) strong,div#\:\$p > svg > foreignObject > section :is(h5, marp-h5) strong,div#\:\$p > svg > foreignObject > section :is(h6, marp-h6) strong{color:var(--color-highlight)}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre){background:var(--color-foreground)}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre)>code{background:transparent}div#\:\$p > svg > foreignObject > section blockquote:after,div#\:\$p > svg > foreignObject > section blockquote:before,div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header,div#\:\$p > svg > foreignObject > section section:after{color:var(--color-dimmed)}div#\:\$p > svg > foreignObject > section table td,div#\:\$p > svg > foreignObject > section table th{border-color:var(--color-foreground)}div#\:\$p > svg > foreignObject > section table thead th{background:var(--color-foreground);color:var(--color-background)}div#\:\$p > svg > foreignObject > section table tbody>tr:nth-child(odd) td,div#\:\$p > svg > foreignObject > section table tbody>tr:nth-child(odd) th{background:var(--color-background-stripe, transparent)}div#\:\$p > svg > foreignObject > section>:first-child,div#\:\$p > svg > foreignObject > section>header:first-child+*{margin-top:0}div#\:\$p > svg > foreignObject > section:where(.invert){--color-background:#455a64;--color-background-stripe:rgba(255,248,225,.1);--color-foreground:#fff8e1;--color-dimmed:#dad8c8;--color-highlight:#81d4fa;}div#\:\$p > svg > foreignObject > section:where(.gaia){--color-background:#0288d1;--color-background-stripe:rgba(255,248,225,.1);--color-foreground:#fff8e1;--color-dimmed:#cce2de;--color-highlight:#81d4fa;}div#\:\$p > svg > foreignObject > section:where(.lead){align-items:stretch;flex-flow:column nowrap;place-content:safe center center}div#\:\$p > svg > foreignObject > section:where(.lead) :is(h1, marp-h1),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h2, marp-h2),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h3, marp-h3),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h4, marp-h4),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h5, marp-h5),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h6, marp-h6){text-align:center}div#\:\$p > svg > foreignObject > section:where(.lead) p{text-align:center}div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h1, marp-h1),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h2, marp-h2),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h3, marp-h3),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h4, marp-h4),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h5, marp-h5),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h6, marp-h6),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>p{text-align:left}div#\:\$p > svg > foreignObject > section:where(.lead) ol>li>p,div#\:\$p > svg > foreignObject > section:where(.lead) ul>li>p{text-align:left}div#\:\$p > svg > foreignObject > section:where(.lead) table{margin-left:auto;margin-right:auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-W3hEiqM8] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wupLW1MO] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .w1{flex:0 0 57.3%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xvQCMWT7] .w2{flex:0 0 41.1%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .w1{flex:0 0 59.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZxDZfO1B] .w2{flex:0 0 39.4%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .w1{flex:0 0 69.9%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-oUplOzTN] .w2{flex:0 0 28.5%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp]{font-size:32px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp]{--marpit-root-font-size: 32px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CN98AHQp] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-XRivt8Vu] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wCWIl54Q] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF]{font-size:20px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF]{--marpit-root-font-size: 20px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-3I7g0KSF] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rxvEE6nw] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-qxqmDsc2] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-q7VeTkQd] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw]{font-size:18px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw]{--marpit-root-font-size: 18px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eZZef6Xw] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-RHnCUm6q] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6IEXdrKZ] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GkyTTQ2z] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mWas1OYm] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-kRRiwVzW] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-2VLyFmvN] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm]{font-size:20px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm]{--marpit-root-font-size: 20px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-yhM1Tvdm] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-czSjeYv5] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MD8A2Enf] table{width:100%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MD8A2Enf] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-MD8A2Enf] td{width:50%;border:none;font-size:30px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GLMDVtX6]{font-size:30px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-GLMDVtX6]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX]{font-size:14px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .w1{flex:0 0 62.9%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MKhf8UqX] .w2{flex:0 0 35.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y]{font-size:18px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y]{--marpit-root-font-size: 18px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-UPWsdg9Y] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ZN71kNQT] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-dP0LLjQo] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-wLkE4nIB] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CHJA3Po4] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]{columns:initial!important;display:block!important;padding:0!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]::before, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]::after, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"]::before, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"]::after{display:none!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container]{all:initial;display:flex;flex-direction:row;height:100%;overflow:hidden;width:100%}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction="vertical"]{flex-direction:column}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split] > div[data-marpit-advanced-background-container]{width:var(--marpit-advanced-background-split, 50%)}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split="right"] > div[data-marpit-advanced-background-container]{margin-left:calc(100% - var(--marpit-advanced-background-split, 50%))}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure{all:initial;background-position:center;background-repeat:no-repeat;background-size:cover;flex:auto;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure > figcaption{position:absolute;border:0;clip:rect(0, 0, 0, 0);height:1px;margin:-1px;overflow:hidden;padding:0;white-space:nowrap;width:1px}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"], div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="pseudo"]{background:transparent!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="pseudo"], div#\:\$p > svg[data-marpit-svg] > foreignObject[data-marpit-advanced-background="pseudo"]{pointer-events:none!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background-split]{width:100%;height:100%}
+</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="lead" data-theme="gaia" lang="en-US" class="lead" data-marpit-pagination="1" style="--paginate:true;--class:lead;--theme:gaia;" data-marpit-pagination-total="55">
+<h1 id="%E7%AC%AC9%E7%AB%A0-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83">第9章 数据中心</h1>
+
+<p><strong>施展</strong><br />
+武汉光电国家研究中心 &amp; 计算机学院<br />
+华中科技大学</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="2" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87">学习目标</h2>
+<ul>
+<li>掌握数据中心的基本特性</li>
+<li>理解数据中心的工作负载</li>
+<li>掌握数据中心的计算机体系结构</li>
+<li>理解数据中心的效率与成本</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="3" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="%E4%B8%BB%E8%A6%81%E5%86%85%E5%AE%B9">主要内容</h2>
+<ul>
+<li>9.1 数据中心概述</li>
+<li>9.2 数据中心的工作负载</li>
+<li>9.3 数据中心的计算机体系结构</li>
+<li>9.4 数据中心的效率与成本</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-marpit-scope-W3hEiqM8="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="4" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="91-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E6%A6%82%E8%BF%B0">9.1  数据中心概述</h2>
+<ul>
+<li>数据中心是许多人每日所用互联网服务的基础，这些服务包括：搜索、社交网络、在线地图、视频共享、网上购物、电子邮件服务等
+<ul>
+<li>谷歌称其为Warehouse-Scale Computer，WSC</li>
+</ul>
+</li>
+<li>在互联网服务庞大市场的驱动下，数据中心得到了快速发展</li>
+<li>传统的巨型计算机系统如超算，尽管数据中心看起来和其颇为相似，但体系结构和工作任务有很大的不同</li>
+<li>如今的数据中心成本大约为1亿5千万美元，包括机房、配电与制冷基础设施、服务器和联网设备，连接和容纳50000～100000台服务器</li>
+<li>此外，云计算的快速发展让每一个拥有在线支付账户的人都能使用数据中心</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-marpit-scope-wupLW1MO="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="5" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="911-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%85%88%E9%A9%B1">9.1.1  数据中心的先驱</h2>
+<ul>
+<li>数据中心的早期形态，是被称作计算机集群（Cluster）的系统，最早出现于20世纪60年代，用以运行单机难以装载的大型计算任务，抑或需要在处理过程中以冗余备份机应对处理机的意外失效。
+<ul>
+<li>Tandem公司在1975年推出了一个包含16个节点的集群系统。</li>
+<li>Digital公司则在1984年推出了VAX集群系统。</li>
+</ul>
+</li>
+<li>此类系统最初采取的是一种由独立处理机共享I/O设备的设计，通过一种分布式操作系统来进行协调。</li>
+<li>随后，又给处理机提供了互连网络，以支持处理机在空间上的分布，实现容灾、提高可用性。</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-marpit-scope-xvQCMWT7="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="6" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="911-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%85%88%E9%A9%B1%E8%B4%9D%E5%A5%A5%E6%AD%A6%E5%A4%AB%E9%9B%86%E7%BE%A4">9.1.1  数据中心的先驱——贝奥武夫集群</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>在科学计算领域，集群系统已成为并行多处理机（Multiple Parallel Processors，MPP）的主要竞争对手</li><li>1994年，贝奥武夫（Beowulf）项目启动</li><li>旨在实现美国国家航空航天局的低成本1 GFLOPS算力计算机目标（成本在5万美元以内）</li><li>1994年，基于16台80486个人计算机成功实现了这样一套集群系统</li><li>其关键在于实现一套软件生态，为任务提交、协同工作以及调试大型或大批程序提供支持。</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch9/img-000-b3c811fd518b.jpg" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-marpit-scope-ZxDZfO1B="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="7" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="911-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%85%88%E9%A9%B1%E4%BD%8E%E5%BB%B6%E8%BF%9F%E9%80%9A%E4%BF%A1">9.1.1  数据中心的先驱——低延迟通信</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>随后，有不少研究工作聚焦于减少集群处理机之间的通信延迟，提高传输带宽</li><li>其中有一项成功的商业化成果，即虚拟接口（Virtual Interface，VI）接口标准，为集群处理机之间提供了低延迟的通信机制，在随后的工作中由Infiniband发展壮大</li><li>低延迟通信技术随即在形形色色的应用中表现出了价值，例如</li><li>1997年由加州大学伯克利分校基于100台UltraSPARC台式机组建的集群系统，使用由Myrinet提供的单链路160MB/s交换机连接</li><li>创造了数据库排序的世界纪录，也就是在1min之内完成存放于磁盘内8.6GB数据的排序，以及仅用3.5h破解由40-bit DES密钥加密的信息。</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch9/img-001-9a6da4fa7c68.jpg" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-marpit-scope-oUplOzTN="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="8" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="911-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%85%88%E9%A9%B1%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E">9.1.1  数据中心的先驱——搜索引擎</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>1995年，搜索引擎Inktomi背后的同名初创公司启动了一个名为工作站网络NOW的项目</li><li>标准化网络和常规机架式服务器让Inktomi构建的集群具备了优秀的可扩展性</li><li>与之形成鲜明对比的是，彼时领先的搜索引擎Alta Vista则是基于大规模对称多处理器系统实现</li><li>和传统高性能计算架构相比，集群系统借助于相对更大规模的低成本节点和简洁的编程模型，走向了一条更经济的发展路线</li><li>在随后的发展历程中，NOW项目和Inktomi一般就被当做数据中心和云计算的奠基工作，谷歌将这条技术路线发展壮大，成为了最成功的搜索引擎</li><li>这套系统也被谷歌称作WSC的数据中心架构，在其著名的搜索结果排序算法PageRank之后被作为最关键的创新公之于众</li><li>经历多年考验至今，几乎所有互联网服务都基于集群技术来构建系统，以服务数以百万计的海量客户。</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch9/img-002-0b6e409c0280.jpg" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-marpit-scope-CN98AHQp="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="9" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="911-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%85%88%E9%A9%B1%E5%BD%93%E4%BB%A3%E8%B0%B7%E6%AD%8C%E4%BB%93%E5%82%A8%E5%BC%8F%E8%AE%A1%E7%AE%97%E6%9C%BAwsc">9.1.1  数据中心的先驱——当代谷歌仓储式计算机WSC</h2>
+<ul>
+<li>当代谷歌仓储式计算机（数据中心）</li>
+</ul>
+<p><img src="images/ca-ch9/img-003-e096390e1d18.png" alt="" style="width:558px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-marpit-scope-XRivt8Vu="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="10" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0">9.1.2  数据中心的出现</h2>
+<ul>
+<li>
+<p>当前数据中心的规模已经达到相当的水平，以至于不能继续依赖传统的供电、冷却和监控管理方法，需要在这些方面做出创新。</p>
+</li>
+<li>
+<p>数据中心也常常被认为是超级计算机的现代衍生物——后者使西摩·克雷（Seymour Cray）成为当今数据中心架构师的先驱。</p>
+<ul>
+<li>高端计算机可以完成几乎在其它所有机器上都无法运行的计算任务，但又十分昂贵，只有很少几家客户可以承受得起</li>
+<li>而现在的目标是为普罗大众提供信息技术，而不再是仅为科学家和工程师们提供高性能计算</li>
+<li>因此，相对于超级计算机在过去发挥的作用，数据中心在当今社会中具有更为普遍的意义。</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-004-f5630cc50996.jpg" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-marpit-scope-wCWIl54Q="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="11" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%92%8C%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97%E7%9A%84%E5%BC%82%E5%90%8C">9.1.2  数据中心的出现——数据中心和高性能计算的异同</h2>
+<ul>
+<li>数据中心架构师有许多目标和需求与高性能服务器架构师是一致的
+<ul>
+<li>成本与性能
+<ul>
+<li>单位资金能够完成的工作量至关重要，数据中心的规模太大了</li>
+</ul>
+</li>
+<li>能耗效率
+<ul>
+<li>配电成本与功率消耗具有函数关系，需要有充足的配电供给才能按照额定功率运转</li>
+</ul>
+</li>
+<li>通过冗余提高可靠性
+<ul>
+<li>互联网服务的性质要求其必须长时间运行，这就意味着数据中心中的硬件和软件在整体上至少提供99.99%的可用性，即，每年的宕机时间必须小于1h</li>
+</ul>
+</li>
+<li>网络I/O
+<ul>
+<li>服务器架构师必须提供一个有性能保证的外部网络，数据中心架构师也必须如此</li>
+</ul>
+</li>
+<li>交互式与批处理工作负载
+<ul>
+<li>对于诸如搜索和社交网络等拥有海量用户的服务，人们期望其工作负载具有很强的交互性</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-marpit-scope-3I7g0KSF="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="12" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%92%8C%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97%E7%9A%84%E5%BC%82%E5%90%8C-1">9.1.2  数据中心的出现——数据中心和高性能计算的异同</h2>
+<ul>
+<li>数据中心架构师有许多目标和需求与高性能服务器架构师是一致的
+<ul>
+<li>充足的并行
+<ul>
+<li>服务器架构师的一个顾虑是：目标应用是否有足够的并行度，以充分发挥大量并行硬件的功用，为实现这一并行，需要通信硬件提供足够的资源和性能，其成本是否过高？</li>
+<li>数据中心架构师则不关注应用内部的并行度，用户之间足以充分并行</li>
+</ul>
+</li>
+<li>运行成本计算
+<ul>
+<li>服务器架构师通常是在成本预算内使设计的系统实现峰值性能，对于功率的主要顾虑是确保其不会超出机柜的冷却能力</li>
+<li>对于服务器的运行成本，相对于购买成本来说，一般不那么显著，因此一般会被忽略</li>
+<li>数据中心的寿命明显要长于服务器，机房、配电和制冷基础设施通常要使用10年以上，所以运营成本也不可小视</li>
+</ul>
+</li>
+<li>规模、与规模相关的机会/问题
+<ul>
+<li>通常，高端计算机都异常昂贵，因其常常需要定制硬件，但又因为高端计算机的制造数量很少，所以就无法有效地分摊定制成本</li>
+<li>如果是购买50000台常规服务器和相关基础设施，用来建造一个数据中心，那就完全不同</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-marpit-scope-rxvEE6nw="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="13" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E4%B8%8E%E4%BC%A0%E7%BB%9F%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9C%BA%E6%88%BF%E7%9B%B8%E6%AF%94">9.1.2  数据中心的出现——数据中心与传统服务器机房相比</h2>
+<ul>
+<li>数据中心与传统服务器机房相比又怎么样呢？
+<ul>
+<li>传统服务器机房的运营商通常会从其所服务组织的多个部门收集机器和第三方软件，并集中运行和管理
+<ul>
+<li>通常关注将许多信息服务整合到相对较少的机器中以节约成本提高效率，即服务器整合（Server Consolidation），这些机器往往还要相互隔离，以保护敏感信息</li>
+<li>因此，虚拟机的重要性日益增加</li>
+</ul>
+</li>
+<li>与数据中心不同的是
+<ul>
+<li>传统服务器机房往往拥有各种原本分属不同客户的各型硬件和软件，为一家组织中的各种客户分别提供服务</li>
+<li>数据中心程序员则自行定制第三方软件或者专门开发软件，数据中心往往拥有更为同质化的硬件，数据中心的目标是让整个系统中的硬件、软件看起来就像是只有一台计算机，只是上面运行着各种不同的应用程序</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="14" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%A7%84%E6%A8%A1">9.1.2  数据中心的出现——当代数据中心规模</h2>
+<ul>
+<li>亚马逊分布在全球的数据中心</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="15" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%A7%84%E6%A8%A1-1">9.1.2  数据中心的出现——当代数据中心规模</h2>
+<ul>
+<li>谷歌分布在全球的数据中心</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="16" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%A7%84%E6%A8%A1-2">9.1.2  数据中心的出现——当代数据中心规模</h2>
+<ul>
+<li>微软分布在全球的数据中心</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="17" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%A7%84%E6%A8%A1-3">9.1.2  数据中心的出现——当代数据中心规模</h2>
+<ul>
+<li>腾讯公司的模块化数据中心</li>
+</ul>
+<p><img src="images/ca-ch9/img-005-ac17efe30053.jpg" alt="" style="width:373px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="18" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="912-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%87%BA%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%A7%84%E6%A8%A1-4">9.1.2  数据中心的出现——当代数据中心规模</h2>
+<ul>
+<li>阿里公司的超级数据中心</li>
+</ul>
+<p><img src="images/ca-ch9/img-006-0a2c8176bbef.jpg" alt="" style="width:466px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-marpit-scope-qxqmDsc2="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="19" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E8%B0%B7%E6%AD%8C%E5%85%AC%E5%8F%B8%E7%9A%84%E5%B9%B4%E5%BA%A6%E4%BD%BF%E7%94%A8%E6%95%B0%E6%8D%AE">9.2  数据中心的工作负载——谷歌公司的年度使用数据</h2>
+<ul>
+<li>数据中心中最流行的批处理框架是MapReduce及开源框架Hadoop</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">统计日期</th>
+<th style="text-align:center">MapReduce作业数</th>
+<th style="text-align:center">平均完成时间（s）</th>
+<th style="text-align:center">每项作业平均使用的服务器台数</th>
+<th style="text-align:center">每台服务器的平均核数</th>
+<th style="text-align:center">作业所用核年数合计</th>
+<th style="text-align:center">输入数据（PB）</th>
+<th style="text-align:center">中间数据（PB）</th>
+<th style="text-align:center">输出数据（PB）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">2016-9</td>
+<td style="text-align:center">95775891</td>
+<td style="text-align:center">331</td>
+<td style="text-align:center">130</td>
+<td style="text-align:center">2.4</td>
+<td style="text-align:center">311691</td>
+<td style="text-align:center">11553</td>
+<td style="text-align:center">4095</td>
+<td style="text-align:center">6982</td>
+</tr>
+<tr>
+<td style="text-align:center">2015-9</td>
+<td style="text-align:center">115375750</td>
+<td style="text-align:center">231</td>
+<td style="text-align:center">120</td>
+<td style="text-align:center">2.7</td>
+<td style="text-align:center">272322</td>
+<td style="text-align:center">8307</td>
+<td style="text-align:center">3980</td>
+<td style="text-align:center">5801</td>
+</tr>
+<tr>
+<td style="text-align:center">2014-9</td>
+<td style="text-align:center">55913646</td>
+<td style="text-align:center">412</td>
+<td style="text-align:center">142</td>
+<td style="text-align:center">1.9</td>
+<td style="text-align:center">200778</td>
+<td style="text-align:center">5989</td>
+<td style="text-align:center">2530</td>
+<td style="text-align:center">3951</td>
+</tr>
+<tr>
+<td style="text-align:center">2013-9</td>
+<td style="text-align:center">28328775</td>
+<td style="text-align:center">469</td>
+<td style="text-align:center">137</td>
+<td style="text-align:center">1.4</td>
+<td style="text-align:center">81992</td>
+<td style="text-align:center">2579</td>
+<td style="text-align:center">1193</td>
+<td style="text-align:center">1684</td>
+</tr>
+<tr>
+<td style="text-align:center">2012-9</td>
+<td style="text-align:center">15662118</td>
+<td style="text-align:center">480</td>
+<td style="text-align:center">142</td>
+<td style="text-align:center">1.8</td>
+<td style="text-align:center">60987</td>
+<td style="text-align:center">2171</td>
+<td style="text-align:center">818</td>
+<td style="text-align:center">874</td>
+</tr>
+<tr>
+<td style="text-align:center">2011-9</td>
+<td style="text-align:center">7961481</td>
+<td style="text-align:center">499</td>
+<td style="text-align:center">147</td>
+<td style="text-align:center">2.2</td>
+<td style="text-align:center">40993</td>
+<td style="text-align:center">1162</td>
+<td style="text-align:center">276</td>
+<td style="text-align:center">333</td>
+</tr>
+<tr>
+<td style="text-align:center">2010-9</td>
+<td style="text-align:center">5207069</td>
+<td style="text-align:center">714</td>
+<td style="text-align:center">164</td>
+<td style="text-align:center">1.6</td>
+<td style="text-align:center">30262</td>
+<td style="text-align:center">573</td>
+<td style="text-align:center">139</td>
+<td style="text-align:center">37</td>
+</tr>
+<tr>
+<td style="text-align:center">2009-9</td>
+<td style="text-align:center">4114919</td>
+<td style="text-align:center">515</td>
+<td style="text-align:center">156</td>
+<td style="text-align:center">3.2</td>
+<td style="text-align:center">33582</td>
+<td style="text-align:center">548</td>
+<td style="text-align:center">118</td>
+<td style="text-align:center">99</td>
+</tr>
+<tr>
+<td style="text-align:center">2007-9</td>
+<td style="text-align:center">2217000</td>
+<td style="text-align:center">395</td>
+<td style="text-align:center">394</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">11081</td>
+<td style="text-align:center">394</td>
+<td style="text-align:center">34</td>
+<td style="text-align:center">14</td>
+</tr>
+<tr>
+<td style="text-align:center">2006-3</td>
+<td style="text-align:center">171000</td>
+<td style="text-align:center">874</td>
+<td style="text-align:center">268</td>
+<td style="text-align:center">1.6</td>
+<td style="text-align:center">2002</td>
+<td style="text-align:center">51</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">3</td>
+</tr>
+<tr>
+<td style="text-align:center">2004-8</td>
+<td style="text-align:center">29000</td>
+<td style="text-align:center">634</td>
+<td style="text-align:center">157</td>
+<td style="text-align:center">1.9</td>
+<td style="text-align:center">217</td>
+<td style="text-align:center">3.2</td>
+<td style="text-align:center">0.7</td>
+<td style="text-align:center">0.2</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-marpit-scope-q7VeTkQd="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E6%89%B9%E5%A4%84%E7%90%86%E6%A1%86%E6%9E%B6">9.2  数据中心的工作负载——批处理框架</h2>
+<ul>
+<li>数据中心中最流行的批处理框架是MapReduce及开源框架Hadoop
+<ul>
+<li>表中显示了谷歌公司MapReduce的年度使用数据</li>
+<li>受同名Lisp函数的启发，Map首先将程序员提供的函数应用于每条逻辑输入记录。Map在数千台计算机上运行，生成由键/值对组成的中间结果</li>
+<li>Reduce收集这些分布式任务的输出，并使用另一个由程序员定义的函数来分解它们</li>
+<li>通过适当的软件支持，这两者都是高度并行的，而且其理解和使用都很容易</li>
+<li>在30分钟之内，不需要如超算那样进行严谨的培训，新手就可以在数千台计算机上运行MapReduce任务</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-marpit-scope-eZZef6Xw="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BDmapreduce%E7%A8%8B%E5%BA%8F">9.2  数据中心的工作负载——MapReduce程序</h2>
+<ul>
+<li>例如，用一个MapReduce程序计算一大组文档中每个英文单词的出现次数。下面是这个程序的简化版本，仅给出了内层循环，并假定所有英文单词仅在文档中出现一次
+<ul>
+<li>map (String key, String value):
+<ul>
+<li>// key:  document name</li>
+<li>// value:  document contents</li>
+<li>for each word w in value
+<ul>
+<li>EmitIntermediate(w,”1”);  // Produce list of all words</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>reduce (String key, Iterator values):
+<ul>
+<li>// key:  a word</li>
+<li>// value:  a list of counts</li>
+<li>int result = 0;</li>
+<li>for each v in values:
+<ul>
+<li>result += ParseInt(v);  // get integer from key-value pair</li>
+</ul>
+</li>
+<li>Emit(AsString(result));</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-marpit-scope-RHnCUm6q="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E6%80%A7%E8%83%BD%E5%B7%AE%E5%BC%82%E9%97%AE%E9%A2%98">9.2  数据中心的工作负载——性能差异问题</h2>
+<ul>
+<li>为了适应数千台计算机的性能变化，MapReduce调度程序根据各个节点完成先前任务的速度来分配新的任务
+<ul>
+<li>显然，哪怕只有一个速度缓慢的任务，也可能会阻挡大型MapReduce作业的完成</li>
+</ul>
+</li>
+<li>在数据中心中，对缓慢任务的解决方法是提供一种软件机制，以应对如此规模的性能变化
+<ul>
+<li>这种方法与传统集群系统采取的解决方案截然不同，在集群系统中，任务缓慢通常意意味着硬件损坏，需要替换，或者服务器软件需要调优或重写</li>
+<li>对于数据中心中的数万台服务器来说，性能出现差异是正常现象</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="23" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E6%80%A7%E8%83%BD%E6%B3%A2%E5%8A%A8%E9%97%AE%E9%A2%98">9.2  数据中心的工作负载——性能波动问题</h2>
+<ul>
+<li>公共交互式服务的工作负载需求都会有大幅波动
+<ul>
+<li>即使是谷歌搜索这样流行的全球性服务，在一天中的不同时间也可能会有两倍的变化幅度</li>
+</ul>
+</li>
+<li>如果针对某些应用程序考虑周末、假日和一年中高峰时间等因素，将会看到提供互联网服务的服务器在利用率方面都波动较大
+<ul>
+<li>如春节假期的红包服务，或者“双十一”的网上购物活动</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-marpit-scope-6IEXdrKZ="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="24" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E6%80%A7%E8%83%BD%E6%B3%A2%E5%8A%A8%E9%97%AE%E9%A2%98-1">9.2  数据中心的工作负载——性能波动问题</h2>
+<ul>
+<li>图中给出了5000台谷歌服务器在6个月内的平均CPU利用率
+<ul>
+<li>不难发现，服务器很少是完全空闲或全负荷工作的，不到0.5%的服务器平均利用率达到100%，在大多数时间里，服务器的利用率介于10%～50%之间</li>
+<li>换句话说，利用率超过50%的服务器仅占全部服务器的10%</li>
+<li>对于数据中心的服务器来说，在工作负载很低时的良好表现要远比峰值负载时的高效运行重要得多，因为它们很少会在峰值状态下运行。</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-007-908b339ac672.jpg" alt="" style="width:348px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-class="lead" data-theme="gaia" lang="en-US" class="lead" data-marpit-pagination="25" style="--paginate:true;--class:lead;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E4%BE%8B%E9%A2%98%E6%B3%A2%E5%8A%A8%E8%B4%9F%E8%BD%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E5%8F%98%E5%8C%96">9.2  数据中心的工作负载——例题：波动负载与性能变化</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-marpit-scope-GkyTTQ2z="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="26" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="92-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E4%BE%8B%E9%A2%98%E6%B3%A2%E5%8A%A8%E8%B4%9F%E8%BD%BD%E4%B8%8E%E6%80%A7%E8%83%BD%E5%8F%98%E5%8C%96-1">9.2  数据中心的工作负载——例题：波动负载与性能变化</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">利用率</th>
+<th style="text-align:center">性能</th>
+<th style="text-align:center">功率（W）</th>
+<th style="text-align:center">SPEC权重</th>
+<th style="text-align:center">加权性能</th>
+<th style="text-align:center">加权功率（W）</th>
+<th style="text-align:center">实际权重（基于图9.1）</th>
+<th style="text-align:center">基于实际权重的加权性能</th>
+<th style="text-align:center">基于实际权重的加权功率（W）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">100 %</td>
+<td style="text-align:center">2889020</td>
+<td style="text-align:center">662</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">262638</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">0.80 %</td>
+<td style="text-align:center">22206</td>
+<td style="text-align:center">5</td>
+</tr>
+<tr>
+<td style="text-align:center">90 %</td>
+<td style="text-align:center">2611130</td>
+<td style="text-align:center">617</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">237375</td>
+<td style="text-align:center">56</td>
+<td style="text-align:center">1.20 %</td>
+<td style="text-align:center">31756</td>
+<td style="text-align:center">8</td>
+</tr>
+<tr>
+<td style="text-align:center">80 %</td>
+<td style="text-align:center">2319900</td>
+<td style="text-align:center">576</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">210900</td>
+<td style="text-align:center">52</td>
+<td style="text-align:center">1.50 %</td>
+<td style="text-align:center">35889</td>
+<td style="text-align:center">9</td>
+</tr>
+<tr>
+<td style="text-align:center">70 %</td>
+<td style="text-align:center">2031260</td>
+<td style="text-align:center">533</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">184660</td>
+<td style="text-align:center">48</td>
+<td style="text-align:center">2.10 %</td>
+<td style="text-align:center">42491</td>
+<td style="text-align:center">11</td>
+</tr>
+<tr>
+<td style="text-align:center">60 %</td>
+<td style="text-align:center">1740980</td>
+<td style="text-align:center">490</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">158271</td>
+<td style="text-align:center">45</td>
+<td style="text-align:center">5.10 %</td>
+<td style="text-align:center">88082</td>
+<td style="text-align:center">25</td>
+</tr>
+<tr>
+<td style="text-align:center">50 %</td>
+<td style="text-align:center">1448810</td>
+<td style="text-align:center">451</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">131710</td>
+<td style="text-align:center">41</td>
+<td style="text-align:center">11.50 %</td>
+<td style="text-align:center">166335</td>
+<td style="text-align:center">52</td>
+</tr>
+<tr>
+<td style="text-align:center">40 %</td>
+<td style="text-align:center">1159760</td>
+<td style="text-align:center">416</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">105433</td>
+<td style="text-align:center">38</td>
+<td style="text-align:center">19.10 %</td>
+<td style="text-align:center">221165</td>
+<td style="text-align:center">79</td>
+</tr>
+<tr>
+<td style="text-align:center">30 %</td>
+<td style="text-align:center">869077</td>
+<td style="text-align:center">382</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">79007</td>
+<td style="text-align:center">35</td>
+<td style="text-align:center">24.60 %</td>
+<td style="text-align:center">213929</td>
+<td style="text-align:center">94</td>
+</tr>
+<tr>
+<td style="text-align:center">20 %</td>
+<td style="text-align:center">581126</td>
+<td style="text-align:center">351</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">52830</td>
+<td style="text-align:center">32</td>
+<td style="text-align:center">15.30 %</td>
+<td style="text-align:center">88769</td>
+<td style="text-align:center">54</td>
+</tr>
+<tr>
+<td style="text-align:center">10 %</td>
+<td style="text-align:center">290762</td>
+<td style="text-align:center">308</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">26433</td>
+<td style="text-align:center">28</td>
+<td style="text-align:center">8.00 %</td>
+<td style="text-align:center">23198</td>
+<td style="text-align:center">25</td>
+</tr>
+<tr>
+<td style="text-align:center">0 %</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">181</td>
+<td style="text-align:center">9.09 %</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">16</td>
+<td style="text-align:center">10.90 %</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">20</td>
+</tr>
+<tr>
+<td style="text-align:center">合计</td>
+<td style="text-align:center">15941825</td>
+<td style="text-align:center">4967</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">1449257</td>
+<td style="text-align:center">452</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">933820</td>
+<td style="text-align:center">380</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">ssj_ops / W</td>
+<td style="text-align:center">3210</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">ssj_ops / W</td>
+<td style="text-align:center">2454</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-marpit-scope-mWas1OYm="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="27" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="93-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84">9.3  数据中心的计算机体系结构</h2>
+<ul>
+<li>数据中心网络是将大量服务器连接在一起的中枢
+<ul>
+<li>类似于第5章的存储器层次结构，数据中心使用一种层次网络结构</li>
+<li>如图所示，其结构来自于巴罗索（Barroso）和霍尔兹勒（Hölzle）的论文</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-008-1afbeb21b316.jpg" alt="" style="width:213px;" /></p>
+<ul>
+<li>A Google rack for its WSC. Its dimensions are about 7 ft high, 4 ft wide, and 2 ft deep (2 m × 1.2 m × 0.5 m). The Top of Rack switches are indeed at the top of this rack. Next comes the power converter that converts from 240 V AC to 48 V DC for the servers in the rack using a bus bar at the back of the rack. Next is the 20 slots (depending on the height of the server) that can be configured for the various types of servers that can be placed in the rack. Up to four servers can be placed per tray. At the bottom of the rack are high-efficiency distributed modular DC uninterruptible power supply (UPS) batteries.</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-marpit-scope-kRRiwVzW="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="28" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="931-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8">9.3.1  数据中心存储</h2>
+<ul>
+<li>一种很自然的设计是用服务器填充一个机架，扣除大众化以太网机架交换机所需要的空间</li>
+<li>这种设计带来一个问题：把存储放在哪儿？
+<ul>
+<li>从硬件构建的角度来看，最简单的解决方案是将磁盘包含在服务器中，通过以太网连接访问远程服务器磁盘上的信息</li>
+<li>另一种替代方案是使用NAS，可以是通过类似于InfiniBand的存储网络来连接集中部署的磁盘
+<ul>
+<li>NAS解决方案的每TB存储容量成本通常要更高一些，但它提供了许多功能，包括用于提高存储器可靠性的RAID技术。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-marpit-scope-2VLyFmvN="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="29" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="931-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8-1">9.3.1  数据中心存储</h2>
+<ul>
+<li>根据上一节表达的思想，可以预计
+<ul>
+<li>数据中心通常会依靠本地磁盘，并提供用于处理连接性和可靠性的存储软件</li>
+<li>例如，谷歌文件系统（GFS）使用本地磁盘，至少维护3个副本，以克服可靠性问题
+<ul>
+<li>这一冗余不仅可以应对本地磁盘故障，还能应对机架和整个集群的电源故障</li>
+<li>最终一致性设计给GFS提供的灵活性降低了使这些副本保持一致所需的成本，还降低了存储系统的网络带宽需求</li>
+</ul>
+</li>
+<li>稍后将会看到，本地访问模式还意味着连向本地存储的高带宽</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-009-e67a15890098.jpg" alt="" style="width:373px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="30" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84">9.3.2  数据中心存储层次结构</h2>
+<ul>
+<li>以谷歌数据中心为例给出了数据中心内部的存储系统层次结构</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-marpit-scope-yhM1Tvdm="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="31" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84-1">9.3.2  数据中心存储层次结构</h2>
+<ul>
+<li>数据中心存储器层次结构的延迟、带宽和容量</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">各级存储器性能参数</th>
+<th style="text-align:center">本地</th>
+<th style="text-align:center">机架</th>
+<th style="text-align:center">阵列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">DRAM延迟（μs）</td>
+<td style="text-align:center">0.1</td>
+<td style="text-align:center">300</td>
+<td style="text-align:center">500</td>
+</tr>
+<tr>
+<td style="text-align:center">闪存延迟（μs）</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">400</td>
+<td style="text-align:center">600</td>
+</tr>
+<tr>
+<td style="text-align:center">磁盘延迟（μs）</td>
+<td style="text-align:center">10000</td>
+<td style="text-align:center">11000</td>
+<td style="text-align:center">12000</td>
+</tr>
+<tr>
+<td style="text-align:center">DRAM带宽（MB/s）</td>
+<td style="text-align:center">20000</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:center">闪存带宽（MB/s）</td>
+<td style="text-align:center">1000</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:center">磁盘带宽（MB/s）</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:center">DRAM容量（GB）</td>
+<td style="text-align:center">16</td>
+<td style="text-align:center">1024</td>
+<td style="text-align:center">31200</td>
+</tr>
+<tr>
+<td style="text-align:center">闪存容量（GB）</td>
+<td style="text-align:center">128</td>
+<td style="text-align:center">20000</td>
+<td style="text-align:center">600000</td>
+</tr>
+<tr>
+<td style="text-align:center">磁盘容量（GB）</td>
+<td style="text-align:center">2000</td>
+<td style="text-align:center">160000</td>
+<td style="text-align:center">4800000</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-marpit-scope-czSjeYv5="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="32" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84-2">9.3.2  数据中心存储层次结构</h2>
+<ul>
+<li>每台服务器包含16 GB内存，访问时间为100 ns，传输速度为20 GB/s，还有一个2 TB磁盘，访问时间为10 ms，传输速度为200 MB/s。每块主板上有两个插槽，它们共享一个1 Gbit/s以太网端口。
+<ul>
+<li>每对机架包括一台机架交换机，容纳80个2U服务器。联网软件再加上交换机开销将DRAM的延迟增加至100 ms，磁盘访问延迟增加到11 ms。因此，一个机架的总存储容量大约为1 TB的DRAM和160 TB的磁盘存储。1 Gbit/s以太网将连向该机架内的DRAM或磁盘的远程带宽限制为10 0MB/s。</li>
+<li>阵列交换机可以承载30个机架，所以一个阵列的存储容量可增加30倍：DRAM为30 TB，磁盘为4.8 PB。阵列交换机硬件和软件将连向阵列内DRAM的延迟增加到300 ms，磁盘延迟增加到12 ms。数据交换机的带宽将连向阵列DRAM或阵列磁盘的远程带宽限制为10 MB/s。</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-010-8e53591b1fae.jpg" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="33" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="33" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84l3%E7%BD%91%E7%BB%9C">9.3.2  数据中心存储层次结构——L3网络</h2>
+<ul>
+<li>需要20台阵列交换机连接到50000台服务器，所以联网层次又多一级</li>
+</ul>
+<p><img src="images/ca-ch9/img-011-7c552af2cb80.jpg" alt="" style="width:602px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="34" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E4%BE%8B%E9%A2%98%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%AE%BF%E5%AD%98%E6%97%B6%E9%97%B4">9.3.2  数据中心存储层次结构——例题：数据中心访存时间</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="35" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="932-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%AD%98%E5%82%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E4%BE%8B%E9%A2%98%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E4%BC%A0%E8%BE%93%E6%97%B6%E9%97%B4">9.3.2  数据中心存储层次结构——例题：数据中心传输时间</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="36" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="94-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87%E4%B8%8E%E6%88%90%E6%9C%AC">9.4  数据中心的效率与成本</h2>
+<ul>
+<li>要构建数据中心，首先需要建造一个仓库</li>
+<li>第一个问题就是：在哪里建造？
+<ul>
+<li>房地产代理强调位置，但对数据中心来说，位置意味着接近互联网骨干光纤、电力成本低、环境灾难风险低（比如地震、洪水和飓风）</li>
+</ul>
+</li>
+<li>对于一个拥有许多数据中心的公司来说，还需要找到一个在地理上接近当前或未来互联网用户群的地方，以降低通过互联网的延迟
+<ul>
+<li>还有其它许多现实考虑因素，比如不动产税率</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="37" data-marpit-scope-MD8A2Enf="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="37" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<table>
+<thead>
+<tr>
+<th style="text-align:center"></th>
+<th style="text-align:center"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><img src="images/ca-ch9/img-013-38bde012fa76.jpg" alt="" style="width:350px;" /></td>
+<td style="text-align:center">海洋</td>
+</tr>
+<tr>
+<td style="text-align:center">极地</td>
+<td style="text-align:center"><img src="images/ca-ch9/img-014-408a20fb8f5a.jpg" alt="" style="width:350px;" /></td>
+</tr>
+<tr>
+<td style="text-align:center"><img src="images/ca-ch9/img-012-7d8631613954.jpg" alt="" style="width:350px;" /></td>
+<td style="text-align:center">山体</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="38" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="38" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="94-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87%E4%B8%8E%E6%88%90%E6%9C%AC-1">9.4  数据中心的效率与成本</h2>
+<ul>
+<li>配电与制冷的基础设施成本会让数据中心的构建成本相形见绌</li>
+<li>图中给出了数据中心内的配电基础设施
+<ul>
+<li>尽管有许多不同的部署方式，但从电力塔高压线开始，电力通常经过大约5个步骤、4级电压变换到达服务器</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="39" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="94-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87%E4%B8%8E%E6%88%90%E6%9C%AC-2">9.4  数据中心的效率与成本</h2>
+<ul>
+<li>配电与制冷的基础设施成本会让数据中心的构建成本相形见绌</li>
+<li>图中给出了数据中心内的制冷基础设施
+<ul>
+<li>在典型数据中心中，制冷系统与IT设备的相对功率成本如下：
+<ul>
+<li>冷减器占IT设备功率的30%～50%</li>
+<li>CRAC占IT设备功率的10%～20%，大多消耗在风扇上</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-015-8499d28206aa.png" alt="" style="width:386px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-marpit-scope-GLMDVtX6="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="94-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87%E4%B8%8E%E6%88%90%E6%9C%AC-3">9.4  数据中心的效率与成本</h2>
+<ul>
+<li>巴罗索等人对数据中心设备自身内部的功率利用进行了分解，据此给出了在2012年部署的谷歌数据中心的数据，具体如下：
+<ul>
+<li>42%的功率用于处理器；</li>
+<li>12%用于DRAM；</li>
+<li>14%用于磁盘；</li>
+<li>5%用于联网；</li>
+<li>15%用于制冷开销；</li>
+<li>8%用于供电开销；</li>
+<li>4%用于其他方面。</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="941-%E6%B5%8B%E9%87%8F%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87">9.4.1  测量数据中心的效率</h2>
+<ul>
+<li>一种广泛使用的简单度量可以用来评估一个数据中心的效率，称为功率利用效率（Power Utilization Effectiveness，PUE）：</li>
+<li>很明显，PUE总是大于或等于1，PUE越大，数据中心的效率就越低。</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="42" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="42" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="941-%E6%B5%8B%E9%87%8F%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%95%88%E7%8E%87-1">9.4.1  测量数据中心的效率</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-marpit-scope-MKhf8UqX="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC">9.4.2  数据中心的成本</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>数据中心的设计者需要同时关注数据中心的运行成本和构建成本</li><li>前者是运营成本Operational expenditures (OPEX)</li><li>后者是资本支出Capital expenditures (CAPEX)</li><li>为了正确合理地看待能源成本，汉密尔顿（Hamilton）等人研究了数据中心的成本，确定8MW设施的CAPEX为8800万美元，大约46000台服务器和相应的网络设备向数据中心的CAPEX另外增加了7900万美元</li><li>考虑数据中心上部署的应用一般有着不同的网络流量和服务质量需求，因特网带宽成本将随应用程序变化，所以这里未包含在内。设施CAPEX的其余18%包括购买知识产权和机房的建设成本。</li></ul>
+</div>
+<div class="cell w2">
+<table><thead><tr><th>评估项</th><th>评估值</th></tr></thead><tbody><tr><td>设施规模（临界负载：W）</td><td>8000000</td></tr><tr><td>平均功率利用率（%）</td><td>80%</td></tr><tr><td>功率利用效率（PUE）</td><td>1.45</td></tr><tr><td>电力成本（美元/KWh）</td><td>0.07美元</td></tr><tr><td>电力和制冷基础设施百分比（占总设施成本的百分比）</td><td>82%</td></tr><tr><td>设施的CAPEX（不包括IT设备）</td><td>88000000美元</td></tr><tr><td>服务器数</td><td>45978</td></tr><tr><td>成本/服务器</td><td>1450美元</td></tr><tr><td>服务器的CAPEX</td><td>66700000美元</td></tr><tr><td>机架交换机数</td><td>1150</td></tr><tr><td>成本/机架交换机</td><td>4800美元</td></tr><tr><td>阵列交换机数</td><td>22</td></tr><tr><td>成本/阵列交换机</td><td>300000美元</td></tr><tr><td>L3交换机数</td><td>2</td></tr><tr><td>成本/L3交换机</td><td>500000美元</td></tr><tr><td>边界路由器数目</td><td>2</td></tr><tr><td>成本/边界路由器</td><td>144800美元</td></tr><tr><td>网络设备的CAPEX</td><td>12810000美元</td></tr><tr><td>数据中心的总CAPEX</td><td>167510000美元</td></tr><tr><td>服务器分摊时间</td><td>3年</td></tr><tr><td>网络设备分摊时间</td><td>4年</td></tr><tr><td>设施分摊时间</td><td>10年</td></tr><tr><td>借款的年度利率</td><td>5%</td></tr></tbody></table>
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-marpit-scope-UPWsdg9Y="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="44" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC-1">9.4.2  数据中心的成本</h2>
+<ul>
+<li>表中对这一案例研究的月度OPEX进行了分解。
+<ul>
+<li>不同设备的分摊率有很大不同，设施的分摊期限为10年，网络设备为4年，服务器为3年</li>
+<li>数据中心设施以10年为单位持续运行，但需要每3年将服务器更换一次，每4年将网络设备更换一次</li>
+<li>通过分摊CAPEX，汉密尔顿（Hamilton）计算出月度OPEX，包括贷款支付数据中心款项的利率（每年5%）。月度OPEX为380万美元，大约为CAPEX的2%。</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">费用（占总费用的百分比）</th>
+<th style="text-align:center">类别</th>
+<th style="text-align:center">月度成本（美元）</th>
+<th style="text-align:center">月度成本百分比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">分摊CAPEX（85%）</td>
+<td style="text-align:center">服务器</td>
+<td style="text-align:center">2000000</td>
+<td style="text-align:center">53%</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">网络设备</td>
+<td style="text-align:center">290000</td>
+<td style="text-align:center">8%</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">电力与制冷基础设施</td>
+<td style="text-align:center">765000</td>
+<td style="text-align:center">20%</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">其他基础设施</td>
+<td style="text-align:center">170000</td>
+<td style="text-align:center">4%</td>
+</tr>
+<tr>
+<td style="text-align:center">OPEX（15%）</td>
+<td style="text-align:center">月度用电成本</td>
+<td style="text-align:center">475000</td>
+<td style="text-align:center">13%</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">月度人员薪金与津贴</td>
+<td style="text-align:center">85000</td>
+<td style="text-align:center">2%</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">总OPEX</td>
+<td style="text-align:center">3800000</td>
+<td style="text-align:center">100%</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="45" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC-2">9.4.2  数据中心的成本</h2>
+<ul>
+<li>在一个数据中心中，每年每瓦的全额成本为
+<ul>
+<li>包括分摊电力和制冷基础设施的成本</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="46" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="46" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%BE%8B%E9%A2%98%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E6%88%90%E6%9C%AC%E8%AE%A1%E7%AE%97">9.4.2  数据中心的成本——例题：数据中心成本计算</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="47" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="47" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%BE%8B%E9%A2%98%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E6%88%90%E6%9C%AC%E8%AE%A1%E7%AE%97-1">9.4.2  数据中心的成本——例题：数据中心成本计算</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="48" data-marpit-scope-ZN71kNQT="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="48" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC-3">9.4.2  数据中心的成本</h2>
+<ul>
+<li>分摊成本的优势
+<ul>
+<li>根据前面例题的计算，在数据中心内部，每小时0.11美元/服务器的费率远低于许多公司拥有和运行自有（较小）传统数据中心的成本</li>
+<li>在数据中心外部，通过合理选址和布局，整体权衡成本和收益，还可以进一步优化资源使用</li>
+<li>数据中心的成本优势导致大型互联网公司都将计算功能当作一种公用设施来提供，和电力一样，用户只需要为自己使用的那一部分付费即可</li>
+</ul>
+</li>
+<li>如今，公用计算有一个更响亮的名字——云计算。</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-marpit-scope-dP0LLjQo="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="49" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%B8%9C%E6%95%B0%E8%A5%BF%E7%AE%97%E5%B7%A5%E7%A8%8B">9.4.2  数据中心的成本——“东数西算”工程</h2>
+<ul>
+<li>通过集中建设数据通信网络，可以
+<ul>
+<li>转移供电压力，减少传输损耗</li>
+<li>甚至可借助环境特点进一步改善能效</li>
+</ul>
+</li>
+<li>基于这个理念，在我们国家启动了“东数西算”工程，旨在
+<ul>
+<li>帮助促进我国西部地区的数字经济发展</li>
+<li>同时也在一定程度上缓解东部供电的压力</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch9/img-016-fb97caff83fa.png" alt="" style="width:639px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="50" data-marpit-scope-wLkE4nIB="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="50" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%B8%9C%E6%95%B0%E8%A5%BF%E7%AE%97%E5%B7%A5%E7%A8%8B-1">9.4.2  数据中心的成本——“东数西算”工程</h2>
+<ul>
+<li>假设为服务东部沿海地区快速发展的互联网业务，需要建设一个包含100万台服务器的数据中心，这个数据中心年均用电量约为30亿KWh，这里有3种可能的场景：
+<ul>
+<li>场景1：数据中心选址在东部沿海地区，就近服务用户，但需要从2000 Km外运煤过来进行本地发电供电.</li>
+<li>场景2：数据中心选址在东部沿海地区，就近服务用户，但需要从2000 Km外通过特高压电网输电过来。</li>
+<li>场景3：数据中心选址在煤矿附近，本地发电供应，但是需要通过光纤网络实现与2000 Km外的东部沿海地区互联。</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="51" data-marpit-scope-CHJA3Po4="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="51" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%B8%9C%E6%95%B0%E8%A5%BF%E7%AE%97%E5%B7%A5%E7%A8%8B-2">9.4.2  数据中心的成本——“东数西算”工程</h2>
+<ul>
+<li>统一折算为每KWh电的成本，输煤发电为0.142元，远距离高压输电为0.138元，可是远距离光纤网络则仅需0.015元，优势明显
+<ul>
+<li>而且这个数据是比较理想的估算，没有考虑运煤、输电的损耗，还有不同区域的电费差异，东西部可以达到3倍以上，即1元和0.30元左右</li>
+</ul>
+</li>
+<li>这样一个拥有100万台服务器的数据中心
+<ul>
+<li>若建设于东部，电费即可轻松突破年均30亿</li>
+<li>若建设于西部，则仅需年均10亿电费外加光纤网络需要的年均不足1亿的信息网络使用费</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="52" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="52" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="942-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E6%88%90%E6%9C%AC%E4%BE%8B%E9%A2%98%E4%B8%9C%E6%95%B0%E8%A5%BF%E7%AE%97%E5%B7%A5%E7%A8%8B">9.4.2  数据中心的成本——例题：“东数西算”工程</h2>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="53" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="53" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="%E6%9C%AC%E7%AB%A0%E9%99%84%E5%BD%95">本章附录</h2>
+<ul>
+<li>附录I进一步介绍数据中心相关的扩展内容，并按照本章节相关主题进行分类。具体而言
+<ul>
+<li>在附录I.1节介绍数据中心的可靠性，以数据中心常用的副本和纠删码技术为主</li>
+<li>在附录I.2节介绍数据中心的可用性，以尾延迟问题和服务质量保障技术为主。</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="54" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="54" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93">本章小结</h2>
+<p>本章知识结构回顾：</p>
+<ul>
+<li>9.1 数据中心概述</li>
+<li>9.2 数据中心的工作负载</li>
+<li>9.3 数据中心的计算机体系结构</li>
+<li>9.4 数据中心的效率与成本</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="55" data-paginate="true" data-class="lead" data-theme="gaia" lang="en-US" class="lead" data-marpit-pagination="55" style="--paginate:true;--class:lead;--theme:gaia;" data-marpit-pagination-total="55">
+<h2 id="%E4%B9%A0%E9%A2%98">习题</h2>
+</section>
+<script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver(((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()}))}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame((()=>{t.style.display=""})))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=Symbol();let l;const c="marpitSVGPolyfill:setZoomFactor,",d=Symbol(),h=Symbol();const g=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[u]:[],i={then:e=>(t?(async()=>{if(void 0===l){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise((t=>{i.addEventListener("load",(()=>t()))}));i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),l=e.getImageData(5,5,1,1).data[3]<128}return l})().then((t=>{null==e||e(t?[u]:[])})):null==e||e([]),i)};return Object.assign(e,i)};let p,m;function u(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[h]||(Object.defineProperty(window,h,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",(({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(c)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(m=i)}}catch(t){console.error(t)}})));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),(t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||m||t.currentScale||1;p!==a&&(p=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}})),!1!==n&&Array.from(e.querySelectorAll("iframe"),(({contentWindow:t})=>{null==t||t.postMessage(`${c}${n}`,"null"===window.origin?"*":window.origin)}))}function v({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[d])return t[d];let e=!0;const i=()=>{e=!1,delete t[d]};Object.defineProperty(t,d,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await g()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}p=1,m=void 0;const w=Symbol(),b=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,a=t[n].proto();(o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o))&&a!==HTMLElement?i||customElements.define(s,r(a,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach((t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)})))}window[a]=!0})(e),e[w])return e[w];const i=v({target:e}),n=()=>{i(),delete e[w]},l=Object.assign(n,{cleanup:n,update:()=>b(e)});return Object.defineProperty(e,w,{configurable:!0,value:l}),l},y=document.currentScript;b(y?y.getRootNode():document)}();
+</script></foreignObject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.2.3/lib/bespoke.js.LICENSE.txt */
+!function(){"use strict";function e(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var t,n,r=(n||(n=1,t={from:function(e,t){var n,r=1===(e.parent||e).nodeType?e.parent||e:document.querySelector(e.parent||e),o=[].filter.call("string"==typeof e.slides?r.querySelectorAll(e.slides):e.slides||r.children,function(e){return"SCRIPT"!==e.nodeName}),a={},i=function(e,t){return(t=t||{}).index=o.indexOf(e),t.slide=e,t},s=function(e,t){a[e]=(a[e]||[]).filter(function(e){return e!==t})},c=function(e,t){return(a[e]||[]).reduce(function(e,n){return e&&!1!==n(t)},!0)},l=function(e,t){o[e]&&(n&&c("deactivate",i(n,t)),n=o[e],c("activate",i(n,t)))},d=function(e,t){var r=o.indexOf(n)+e;c(e>0?"next":"prev",i(n,t))&&l(r,t)},u={off:s,on:function(e,t){return(a[e]||(a[e]=[])).push(t),s.bind(null,e,t)},fire:c,slide:function(e,t){if(!arguments.length)return o.indexOf(n);c("slide",i(o[e],t))&&l(e,t)},next:d.bind(null,1),prev:d.bind(null,-1),parent:r,slides:o,destroy:function(e){c("destroy",i(n,e)),a={}}};return(t||[]).forEach(function(e){e(u)}),n||l(0),u}}),t),o=e(r);const a=document.body,i=(...e)=>history.replaceState(...e),s="",c="presenter",l="next",d=["",c,l],u="bespoke-marp-",f=`data-${u}`,m=(e,{protocol:t,host:n,pathname:r,hash:o}=location)=>{const a=e.toString();return`${t}//${n}${r}${a?"?":""}${a}${o}`},g=()=>a.dataset.bespokeView,p=e=>new URLSearchParams(location.search).get(e),v=(e,t={})=>{const n={location,setter:i,...t},r=new URLSearchParams(n.location.search);for(const t of Object.keys(e)){const n=e[t];"string"==typeof n?r.set(t,n):r.delete(t)}try{n.setter({...window.history.state??{}},"",m(r,n.location))}catch(e){console.error(e)}},h=(()=>{const e="bespoke-marp";try{return localStorage.setItem(e,e),localStorage.removeItem(e),!0}catch{return!1}})(),y=e=>{try{return localStorage.getItem(e)}catch{return null}},b=(e,t)=>{try{return localStorage.setItem(e,t),!0}catch{return!1}},w=e=>{try{return localStorage.removeItem(e),!0}catch{return!1}},x=(e,t)=>{const n="aria-hidden";t?e.setAttribute(n,"true"):e.removeAttribute(n)},k=e=>{e.parent.classList.add(`${u}parent`),e.slides.forEach(e=>e.classList.add(`${u}slide`)),e.on("activate",t=>{const n=`${u}active`,r=t.slide,o=r.classList,a=!o.contains(n);if(e.slides.forEach(e=>{e.classList.remove(n),x(e,!0)}),o.add(n),x(r,!1),a){const e=`${n}-ready`;o.add(e),document.body.clientHeight,o.remove(e)}})},$=e=>{let t=0,n=0;Object.defineProperty(e,"fragments",{enumerable:!0,value:e.slides.map(e=>[null,...e.querySelectorAll("[data-marpit-fragment]")])});const r=r=>void 0!==e.fragments[t][n+r],o=(r,o)=>{t=r,n=o,e.fragments.forEach((e,t)=>{e.forEach((e,n)=>{if(null==e)return;const a=t<r||t===r&&n<=o;e.setAttribute(`${f}fragment`,(a?"":"in")+"active");const i=`${f}current-fragment`;t===r&&n===o?e.setAttribute(i,"current"):e.removeAttribute(i)})}),e.fragmentIndex=o;const a={slide:e.slides[r],index:r,fragments:e.fragments[r],fragmentIndex:o};e.fire("fragment",a)};e.on("next",({fragment:a=!0})=>{if(a){if(r(1))return o(t,n+1),!1;const a=t+1;e.fragments[a]&&o(a,0)}else{const r=e.fragments[t].length;if(n+1<r)return o(t,r-1),!1;const a=e.fragments[t+1];a&&o(t+1,a.length-1)}}),e.on("prev",({fragment:a=!0})=>{if(r(-1)&&a)return o(t,n-1),!1;const i=t-1;e.fragments[i]&&o(i,e.fragments[i].length-1)}),e.on("slide",({index:t,fragment:n})=>{let r=0;if(void 0!==n){const o=e.fragments[t];if(o){const{length:e}=o;r=-1===n?e-1:Math.min(Math.max(n,0),e-1)}}o(t,r)}),o(0,0)},E=document,L=()=>!(!E.fullscreenEnabled&&!E.webkitFullscreenEnabled),S=()=>!(!E.fullscreenElement&&!E.webkitFullscreenElement),P=e=>{e.fullscreen=()=>{L()&&(async()=>{S()?(E.exitFullscreen||E.webkitExitFullscreen)?.call(E):((e=E.body)=>{(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)})()})()},document.addEventListener("keydown",t=>{"f"!==t.key&&"F11"!==t.key||t.altKey||t.ctrlKey||t.metaKey||!L()||(e.fullscreen(),t.preventDefault())})},_=`${u}inactive`,T=(e=2e3)=>({parent:t,fire:n})=>{const r=t.classList,o=e=>n(`marp-${e?"":"in"}active`);let a;const i=()=>{a&&clearTimeout(a),a=setTimeout(()=>{r.add(_),o()},e),r.contains(_)&&(r.remove(_),o(!0))};for(const e of["mousedown","mousemove","touchend"])document.addEventListener(e,i);setTimeout(i,0)},I=["AUDIO","BUTTON","INPUT","SELECT","TEXTAREA","VIDEO"],M=e=>{e.parent.addEventListener("keydown",e=>{if(!e.target)return;const t=e.target;(I.includes(t.nodeName)||"true"===t.contentEditable)&&e.stopPropagation()})},O=e=>{window.addEventListener("load",()=>{for(const t of e.slides){const e=t.querySelector("marp-auto-scaling, [data-auto-scaling], [data-marp-fitting]");t.setAttribute(`${f}load`,e?"":"hideable")}})},A=({interval:e=250}={})=>t=>{document.addEventListener("keydown",e=>{if(" "===e.key&&e.shiftKey)t.prev();else if("ArrowLeft"===e.key||"ArrowUp"===e.key||"PageUp"===e.key)t.prev({fragment:!e.shiftKey});else if(" "!==e.key||e.shiftKey)if("ArrowRight"===e.key||"ArrowDown"===e.key||"PageDown"===e.key)t.next({fragment:!e.shiftKey});else if("End"===e.key)t.slide(t.slides.length-1,{fragment:-1});else{if("Home"!==e.key)return;t.slide(0)}else t.next();e.preventDefault()});let n,r,o=0;t.parent.addEventListener("wheel",a=>{let i=!1;const s=(e,t)=>{e&&(i=i||((e,t)=>((e,t)=>{const n="X"===t?"Width":"Height";return e[`client${n}`]<e[`scroll${n}`]})(e,t)&&((e,t)=>{const{overflow:n}=e,r=e[`overflow${t}`];return"auto"===n||"scroll"===n||"auto"===r||"scroll"===r})(getComputedStyle(e),t))(e,t)),e?.parentElement&&s(e.parentElement,t)};if(0!==a.deltaX&&s(a.target,"X"),0!==a.deltaY&&s(a.target,"Y"),i)return;a.preventDefault();const c=Math.sqrt(a.deltaX**2+a.deltaY**2);if(void 0!==a.wheelDelta){if(void 0===a.webkitForce&&Math.abs(a.wheelDelta)<40)return;if(a.deltaMode===a.DOM_DELTA_PIXEL&&c<4)return}else if(a.deltaMode===a.DOM_DELTA_PIXEL&&c<12)return;r&&clearTimeout(r),r=setTimeout(()=>{n=0},e);const l=Date.now()-o<e,d=c<=n;if(n=c,l||d)return;let u;(a.deltaX>0||a.deltaY>0)&&(u="next"),(a.deltaX<0||a.deltaY<0)&&(u="prev"),u&&(t[u](),o=Date.now())})},C=(e=`.${u}osc`)=>{const t=document.querySelector(e);if(!t)return()=>{};const n=(e,n)=>{t.querySelectorAll(`[${f}osc=${JSON.stringify(e)}]`).forEach(n)};return L()||n("fullscreen",e=>e.style.display="none"),h||n("presenter",e=>{e.disabled=!0,e.title="Presenter view is disabled due to restricted localStorage."}),e=>{t.addEventListener("click",t=>{if(t.target instanceof HTMLElement){const{bespokeMarpOsc:n}=t.target.dataset;n&&t.target.blur();const r={fragment:!t.shiftKey};"next"===n?e.next(r):"prev"===n?e.prev(r):"fullscreen"===n?e?.fullscreen():"presenter"===n&&e.openPresenterView()}}),e.parent.appendChild(t),e.on("activate",({index:t})=>{n("page",n=>n.textContent=`Page ${t+1} of ${e.slides.length}`)}),e.on("fragment",({index:t,fragments:r,fragmentIndex:o})=>{n("prev",e=>e.disabled=0===t&&0===o),n("next",n=>n.disabled=t===e.slides.length-1&&o===r.length-1)}),e.on("marp-active",()=>x(t,!1)),e.on("marp-inactive",()=>x(t,!0)),L()&&(e=>{for(const t of["","webkit"])E.addEventListener(t+"fullscreenchange",e)})(()=>n("fullscreen",e=>e.classList.toggle("exit",L()&&S())))}},D=e=>{window.addEventListener("message",t=>{if(t.origin!==window.origin)return;const[n,r]=t.data.split(":");if("navigate"===n){const[t,n]=r.split(",");let o=Number.parseInt(t,10),a=Number.parseInt(n,10)+1;a>=e.fragments[o].length&&(o+=1,a=0),e.slide(o,{fragment:a})}})};var N,B,q,K,F,j,V,U={exports:{}},X=(N||(N=1,U.exports=(B=["area","base","br","col","command","embed","hr","img","input","keygen","link","meta","param","source","track","wbr"],q=function(e){return String(e).replace(/[&<>"']/g,function(e){return"&"+K[e]+";"})},K={"&":"amp","<":"lt",">":"gt",'"':"quot","'":"apos"},F="dangerouslySetInnerHTML",j={className:"class",htmlFor:"for"},V={},function(e,t){var n=[],r="";t=t||{};for(var o=arguments.length;o-- >2;)n.push(arguments[o]);if("function"==typeof e)return t.children=n.reverse(),e(t);if(e){if(r+="<"+e,t)for(var a in t)!1!==t[a]&&null!=t[a]&&a!==F&&(r+=" "+(j[a]?j[a]:q(a))+'="'+q(t[a])+'"');r+=">"}if(-1===B.indexOf(e)){if(t[F])r+=t[F].__html;else for(;n.length;){var i=n.pop();if(i)if(i.pop)for(var s=i.length;s--;)n.push(i[s]);else r+=!0===V[i]?i:q(i)}r+=e?"</"+e+">":""}return V[r]=!0,r})),U.exports),H=e(X);const R=({children:e})=>H(null,null,...e),W=`${u}presenter-`,J={container:`${W}container`,dragbar:`${W}dragbar-container`,next:`${W}next`,nextContainer:`${W}next-container`,noteContainer:`${W}note-container`,noteWrapper:`${W}note-wrapper`,noteButtons:`${W}note-buttons`,infoContainer:`${W}info-container`,infoPage:`${W}info-page`,infoPageText:`${W}info-page-text`,infoPagePrev:`${W}info-page-prev`,infoPageNext:`${W}info-page-next`,noteButtonsBigger:`${W}note-bigger`,noteButtonsSmaller:`${W}note-smaller`,infoTime:`${W}info-time`,infoTimer:`${W}info-timer`},Y=e=>{const{title:t}=document;document.title="[Presenter view]"+(t?` - ${t}`:"");const n={},r=e=>(n[e]=n[e]||document.querySelector(`.${e}`),n[e]);document.body.appendChild((e=>{const t=document.createElement("div");return t.className=J.container,t.appendChild(e),t.insertAdjacentHTML("beforeend",H(R,null,H("div",{class:J.nextContainer},H("iframe",{class:J.next,src:"?view=next"})),H("div",{class:J.dragbar}),H("div",{class:J.noteContainer},H("div",{class:J.noteWrapper}),H("div",{class:J.noteButtons},H("button",{class:J.noteButtonsSmaller,tabindex:"-1",title:"Smaller notes font size"},"Smaller notes font size"),H("button",{class:J.noteButtonsBigger,tabindex:"-1",title:"Bigger notes font size"},"Bigger notes font size"))),H("div",{class:J.infoContainer},H("div",{class:J.infoPage},H("button",{class:J.infoPagePrev,tabindex:"-1",title:"Previous"},"Previous"),H("span",{class:J.infoPageText}),H("button",{class:J.infoPageNext,tabindex:"-1",title:"Next"},"Next")),H("time",{class:J.infoTime,title:"Current time"}),H("time",{class:J.infoTimer,title:"Timer"})))),t})(e.parent)),(e=>{let t=!1;r(J.dragbar).addEventListener("mousedown",()=>{t=!0,r(J.dragbar).classList.add("active")}),window.addEventListener("mouseup",()=>{t=!1,r(J.dragbar).classList.remove("active")}),window.addEventListener("mousemove",e=>{if(!t)return;const n=e.clientX/document.documentElement.clientWidth*100;r(J.container).style.setProperty("--bespoke-marp-presenter-split-ratio",`${Math.max(0,Math.min(100,n))}%`)}),r(J.nextContainer).addEventListener("click",()=>e.next());const n=r(J.next),o=(a=n,(e,t)=>a.contentWindow?.postMessage(`navigate:${e},${t}`,"null"===window.origin?"*":window.origin));var a;n.addEventListener("load",()=>{r(J.nextContainer).classList.add("active"),o(e.slide(),e.fragmentIndex),e.on("fragment",({index:e,fragmentIndex:t})=>o(e,t))});const i=document.querySelectorAll(".bespoke-marp-note");i.forEach(e=>{e.addEventListener("keydown",e=>e.stopPropagation()),r(J.noteWrapper).appendChild(e)}),e.on("activate",()=>i.forEach(t=>t.classList.toggle("active",t.dataset.index==e.slide())));let s=0;const c=e=>{s=Math.max(-5,s+e),r(J.noteContainer).style.setProperty("--bespoke-marp-note-font-scale",(1.2**s).toFixed(4))},l=()=>c(1),d=()=>c(-1),u=r(J.noteButtonsBigger),f=r(J.noteButtonsSmaller);u.addEventListener("click",()=>{u.blur(),l()}),f.addEventListener("click",()=>{f.blur(),d()}),document.addEventListener("keydown",e=>{"+"===e.key&&l(),"-"===e.key&&d()},!0),e.on("activate",({index:t})=>{r(J.infoPageText).textContent=`${t+1} / ${e.slides.length}`});const m=r(J.infoPagePrev),g=r(J.infoPageNext);m.addEventListener("click",t=>{m.blur(),e.prev({fragment:!t.shiftKey})}),g.addEventListener("click",t=>{g.blur(),e.next({fragment:!t.shiftKey})}),e.on("fragment",({index:t,fragments:n,fragmentIndex:r})=>{m.disabled=0===t&&0===r,g.disabled=t===e.slides.length-1&&r===n.length-1});let p=new Date;const v=()=>{const e=new Date,t=e=>`${Math.floor(e)}`.padStart(2,"0"),n=e.getTime()-p.getTime(),o=t(n/1e3%60),a=t(n/1e3/60%60),i=t(n/36e5%24);r(J.infoTime).textContent=e.toLocaleTimeString(),r(J.infoTimer).textContent=`${i}:${a}:${o}`};v(),setInterval(v,250),r(J.infoTimer).addEventListener("click",()=>{p=new Date})})(e)},z=e=>{if(!(e=>e.syncKey&&"string"==typeof e.syncKey)(e))throw new Error("The current instance of Bespoke.js is invalid for Marp bespoke presenter plugin.");Object.defineProperties(e,{openPresenterView:{enumerable:!0,value:G},presenterUrl:{enumerable:!0,get:Q}}),h&&document.addEventListener("keydown",t=>{"p"!==t.key||t.altKey||t.ctrlKey||t.metaKey||(t.preventDefault(),e.openPresenterView())})};function G(){const{max:e,floor:t}=Math,n=e(t(.85*window.innerWidth),640),r=e(t(.85*window.innerHeight),360);return window.open(this.presenterUrl,W+this.syncKey,`width=${n},height=${r},menubar=no,toolbar=no`)}function Q(){const e=new URLSearchParams(location.search);return e.set("view","presenter"),e.set("sync",this.syncKey),m(e)}const Z=e=>{const t=g();return t===l&&e.appendChild(document.createElement("span")),{[s]:z,[c]:Y,[l]:D}[t]},ee=e=>{e.on("activate",t=>{document.querySelectorAll(".bespoke-progress-parent > .bespoke-progress-bar").forEach(n=>{n.style.flexBasis=100*t.index/(e.slides.length-1)+"%"})})},te=e=>{const t=Number.parseInt(e,10);return Number.isNaN(t)?null:t},ne=(e={})=>{const t={history:!0,...e};return e=>{let n=!0;const r=e=>{const t=n;try{return n=!0,e()}finally{n=t}},o=(t={fragment:!0})=>{let n=t.fragment?te(p("f")||""):null;((t,n)=>{const{min:r,max:o}=Math,{fragments:a,slides:i}=e,s=o(0,r(t,i.length-1)),c=o(0,r(n||0,a[s].length-1));s===e.slide()&&c===e.fragmentIndex||e.slide(s,{fragment:c})})((()=>{if(location.hash){const[t]=location.hash.slice(1).split(":~:");if(/^\d+$/.test(t))return(te(t)??1)-1;const r=document.getElementById(t)||document.querySelector(`a[name="${CSS.escape(t)}"]`);if(r){const{length:t}=e.slides;for(let o=0;o<t;o+=1)if(e.slides[o].contains(r)){const t=e.fragments?.[o],a=r.closest("[data-marpit-fragment]");if(t&&a){const e=t.indexOf(a);e>=0&&(n=e)}return o}}}return 0})(),n)};e.on("fragment",({index:e,fragmentIndex:r})=>{n||v({f:0===r||r.toString()},{location:{...location,hash:`#${e+1}`},setter:(...e)=>t.history?history.pushState(...e):history.replaceState(...e)})}),setTimeout(()=>{o(),window.addEventListener("hashchange",()=>r(()=>{o({fragment:!1}),v({f:void 0})})),window.addEventListener("popstate",()=>{n||r(()=>o())}),n=!1},0)}},re=(e={})=>{const t=e.key||window.history.state?.marpBespokeSyncKey||Math.random().toString(36).slice(2),n=`bespoke-marp-sync-${t}`;var r;r={marpBespokeSyncKey:t},v({},{setter:(e,...t)=>i({...e,...r},...t)});const o=()=>{const e=y(n);return e?JSON.parse(e):Object.create(null)},a=e=>{const t=o(),r={...t,...e(t)};return b(n,JSON.stringify(r)),r},s=()=>{window.removeEventListener("pageshow",s),a(e=>({reference:(e.reference||0)+1}))};return e=>{s(),Object.defineProperty(e,"syncKey",{value:t,enumerable:!0});let r=!0;setTimeout(()=>{e.on("fragment",e=>{r&&a(()=>({index:e.index,fragmentIndex:e.fragmentIndex}))})},0),window.addEventListener("storage",t=>{if(t.key===n&&t.oldValue&&t.newValue){const n=JSON.parse(t.oldValue),o=JSON.parse(t.newValue);if(n.index!==o.index||n.fragmentIndex!==o.fragmentIndex)try{r=!1,e.slide(o.index,{fragment:o.fragmentIndex,forSync:!0})}finally{r=!0}}});const i=()=>{const{reference:e}=o();void 0===e||e<=1?w(n):a(()=>({reference:e-1}))};window.addEventListener("pagehide",e=>{e.persisted&&window.addEventListener("pageshow",s),i()}),e.on("destroy",i)}},{PI:oe,abs:ae,sqrt:ie,atan2:se}=Math,ce={passive:!0},le=({slope:e=-.7,swipeThreshold:t=30}={})=>n=>{let r;const o=n.parent,a=e=>{const t=o.getBoundingClientRect();return{x:e.pageX-(t.left+t.right)/2,y:e.pageY-(t.top+t.bottom)/2}};o.addEventListener("touchstart",({touches:e})=>{r=1===e.length?a(e[0]):void 0},ce),o.addEventListener("touchmove",e=>{if(r)if(1===e.touches.length){e.preventDefault();const t=a(e.touches[0]),n=t.x-r.x,o=t.y-r.y;r.delta=ie(ae(n)**2+ae(o)**2),r.radian=se(n,o)}else r=void 0}),o.addEventListener("touchend",o=>{if(r){if(r.delta&&r.delta>=t&&r.radian){const t=(r.radian-e+oe)%(2*oe)-oe;n[t<0?"next":"prev"](),o.stopPropagation()}r=void 0}},ce)},de=new Map;de.clear(),de.set("none",{backward:{both:void 0,incoming:void 0,outgoing:void 0},forward:{both:void 0,incoming:void 0,outgoing:void 0}});const ue={both:"",outgoing:"outgoing-",incoming:"incoming-"},fe={forward:"",backward:"-backward"},me=e=>`--marp-bespoke-transition-animation-${e}`,ge=e=>`--marp-transition-${e}`,pe=me("name"),ve=me("duration"),he=e=>new Promise(t=>{const n={},r=document.createElement("div"),o=e=>{r.remove(),t(e)};r.addEventListener("animationstart",()=>o(n)),Object.assign(r.style,{animationName:e,animationDuration:"1s",animationFillMode:"both",animationPlayState:"paused",position:"absolute",pointerEvents:"none"}),document.body.appendChild(r);const a=getComputedStyle(r).getPropertyValue(ge("duration"));a&&Number.parseFloat(a)>=0&&(n.defaultDuration=a),((e,t)=>{requestAnimationFrame(()=>{e.style.animationPlayState="running",requestAnimationFrame(()=>t(void 0))})})(r,o)}),ye=async e=>de.has(e)?de.get(e):(e=>{const t={},n=[];for(const[r,o]of Object.entries(ue))for(const[a,i]of Object.entries(fe)){const s=`marp-${o}transition${i}-${e}`;n.push(he(s).then(e=>{t[a]=t[a]||{},t[a][r]=e?{...e,name:s}:void 0}))}return Promise.all(n).then(()=>t)})(e).then(t=>(de.set(e,t),t)),be=e=>Object.values(e).flatMap(Object.values).every(e=>!e),we=(e,{type:t,backward:n})=>{const r=e[n?"backward":"forward"],o=(()=>{const e=r[t],n=e=>({[pe]:e.name});if(e)return n(e);if(r.both){const e=n(r.both);return"incoming"===t&&(e[me("direction")]="reverse"),e}})();return!o&&n?we(e,{type:t,backward:!1}):o||{[pe]:"__bespoke_marp_transition_no_animation__"}},xe=e=>{if(e)try{const t=JSON.parse(e);if((e=>{if("object"!=typeof e)return!1;const t=e;return"string"==typeof t.name&&(void 0===t.duration||"string"==typeof t.duration)})(t))return t}catch{}},ke="_tSId",$e="_tA",Ee="bespoke-marp-transition-warming-up",Le=window.matchMedia("(prefers-reduced-motion: reduce)"),Se="__bespoke_marp_transition_reduced_outgoing__",Pe="__bespoke_marp_transition_reduced_incoming__",_e={forward:{both:void 0,incoming:{name:Pe},outgoing:{name:Se}},backward:{both:void 0,incoming:{name:Pe},outgoing:{name:Se}}},Te=e=>{if(!document.startViewTransition)return;const t=t=>(void 0!==t&&(e._tD=t),e._tD);let n;t(!1),((...e)=>{CSS.registerProperty({name:ge("duration"),syntax:"<time>",inherits:!0,initialValue:"-1s"});const t=[...new Set(e).values()];return Promise.all(t.map(e=>ye(e))).then()})(...Array.from(document.querySelectorAll("section[data-transition], section[data-transition-back]")).flatMap(e=>[e.dataset.transition,e.dataset.transitionBack].flatMap(e=>{const t=xe(e);return[t?.name,t?.builtinFallback?`__builtin__${t.name}`:void 0]}).filter(e=>!!e))).then(()=>{document.querySelectorAll("style").forEach(e=>{e.innerHTML=e.innerHTML.replace(/--marp-transition-duration:[^;}]*[;}]/g,e=>e.slice(0,-1)+"!important"+e.slice(-1))})});const r=(n,{back:r,cond:o})=>a=>{const i=t();if(i)return!!a[$e]||!("object"!=typeof i||(i.skipTransition(),!a.forSync));if(!o(a))return!0;const s=e.slides[e.slide()],c=()=>a.back??r,l="data-transition"+(c()?"-back":""),d=s.querySelector(`section[${l}]`);if(!d)return!0;const u=xe(d.getAttribute(l)??void 0);return!u||((async(e,{builtinFallback:t=!0}={})=>{let n=await ye(e);if(be(n)){if(!t)return;return n=await ye(`__builtin__${e}`),be(n)?void 0:n}return n})(u.name,{builtinFallback:u.builtinFallback}).then(e=>{if(!e){t(!0);try{n(a)}finally{t(!1)}return}let r=e;Le.matches&&(console.warn("Use a constant animation to transition because preferring reduced motion by viewer has detected."),r=_e);const o=document.getElementById(ke);o&&o.remove();const i=document.createElement("style");i.id=ke,document.head.appendChild(i),((e,t)=>{const n=[`:root{${ge("direction")}:${t.backward?-1:1};}`,":root:has(.bespoke-marp-inactive){cursor:none;}"],r=t=>{const n=e[t].both?.defaultDuration||e[t].outgoing?.defaultDuration||e[t].incoming?.defaultDuration;return"forward"===t?n:n||r("forward")},o=t.duration||r(t.backward?"backward":"forward");void 0!==o&&n.push(`::view-transition-group(*){${ve}:${o};}`);const a=e=>Object.entries(e).map(([e,t])=>`${e}:${t};`).join("");return n.push(`::view-transition-old(root){${a(we(e,{...t,type:"outgoing"}))}}`,`::view-transition-new(root){${a(we(e,{...t,type:"incoming"}))}}`),n})(r,{backward:c(),duration:u.duration}).forEach(e=>i.sheet?.insertRule(e));const s=document.documentElement.classList;s.add(Ee);let l=!1;const d=()=>{l||(n(a),l=!0,s.remove(Ee))},f=()=>{t(!1),i.remove(),s.remove(Ee)};try{t(!0);const e=document.startViewTransition(d);t(e),e.finished.finally(f)}catch(e){console.error(e),d(),f()}}),!1)};e.on("prev",r(t=>e.prev({...t,[$e]:!0}),{back:!0,cond:e=>e.index>0&&!((e.fragment??1)&&n.fragmentIndex>0)})),e.on("next",r(t=>e.next({...t,[$e]:!0}),{cond:t=>t.index+1<e.slides.length&&!(n.fragmentIndex+1<n.fragments.length)})),setTimeout(()=>{e.on("slide",r(t=>e.slide(t.index,{...t,[$e]:!0}),{cond:t=>{const n=e.slide();return t.index!==n&&(t.back=t.index<n,!0)}}))},0),e.on("fragment",e=>{n=e})};let Ie;const Me=()=>(void 0===Ie&&(Ie="wakeLock"in navigator&&navigator.wakeLock),Ie),Oe=async()=>{const e=Me();if(e)try{return await e.request("screen")}catch(e){console.warn(e)}return null},Ae=async()=>{if(!Me())return;let e;const t=()=>{e&&"visible"===document.visibilityState&&Oe()};for(const e of["visibilitychange","fullscreenchange"])document.addEventListener(e,t);return e=await Oe(),e};((e=document.getElementById(":$p"))=>{(()=>{const e=p("view");a.dataset.bespokeView=e===l||e===c?e:""})();const t=(e=>{const t=p(e);return v({[e]:void 0}),t})("sync")||void 0;o.from(e,((...e)=>{const t=d.findIndex(e=>g()===e);return e.map(([e,n])=>e[t]&&n).filter(e=>e)})([[1,1,0],re({key:t})],[[1,1,1],Z(e)],[[1,1,0],M],[[1,1,1],k],[[1,0,0],T()],[[1,1,1],O],[[1,1,1],ne({history:!1})],[[1,1,0],A()],[[1,1,0],P],[[1,0,0],ee],[[1,1,0],le()],[[1,0,0],C()],[[1,0,0],Te],[[1,1,1],$],[[1,1,0],Ae]))})()}();</script></body></html>

@@ -1,0 +1,1036 @@
+<!DOCTYPE html><html lang="en-US"><head><title>计算机系统结构</title><meta property="og:title" content="计算机系统结构"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>@media screen{body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{appearance:none;background-color:initial;border:0;color:inherit;cursor:pointer;font-size:inherit;opacity:.8;outline:none;padding:0;transition:opacity .2s linear;-webkit-tap-highlight-color:transparent}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:disabled{cursor:not-allowed;opacity:.15!important}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover{opacity:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:active{opacity:.6}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:not(:disabled){transition:none}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-prev{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNNjggOTAgMjggNTBsNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-next{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJtMzIgOTAgNDAtNDAtNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen]{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNNDAgNzBIMjBWNTBtMjAgMEwyMCA3MG00MC00MGgyMHYyMG0tMjAgMCAyMC0yMCIgY2xhc3M9ImEiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNMjAgNTBoMjB2MjBtLTIwIDAgMjAtMjBtNDAgMEg2MFYzMG0yMCAwTDYwIDUwIiBjbGFzcz0iYSIvPjwvc3ZnPg==")}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter]{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNODcuOCA0Ny41Qzg5IDUwIDg3LjcgNTIgODUgNTJIMzVhOC43IDguNyAwIDAgMS03LjItNC41bC0xNS42LTMxQzExIDE0IDEyLjIgMTIgMTUgMTJoNTBhOC44IDguOCAwIDAgMSA3LjIgNC41ek02MCA1MnYzNm0tMTAgMGgyME00NSA0MmgyMCIvPjwvc3ZnPg==") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-bigger{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODBNNTIgOTBWMTAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-smaller{background:#0000 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}}@keyframes __bespoke_marp_transition_reduced_outgoing__{0%{opacity:1}to{opacity:0}}@keyframes __bespoke_marp_transition_reduced_incoming__{0%{mix-blend-mode:plus-lighter;opacity:0}to{mix-blend-mode:plus-lighter;opacity:1}}.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none;transition:none}@media screen{::view-transition-group(*){animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-timing-function:ease}::view-transition-new(*),::view-transition-old(*){animation-delay:0s;animation-direction:var(--marp-bespoke-transition-animation-direction,normal);animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-fill-mode:both;animation-name:var(--marp-bespoke-transition-animation-name,var(--marp-bespoke-transition-animation-name-fallback,__bespoke_marp_transition_no_animation__));mix-blend-mode:normal}::view-transition-old(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_outgoing__;animation-timing-function:ease}::view-transition-new(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_incoming__;animation-timing-function:ease}::view-transition-new(root),::view-transition-old(root){animation-timing-function:linear}::view-transition-new(__bespoke_marp_transition_osc__),::view-transition-old(__bespoke_marp_transition_osc__){animation-duration:0s!important;animation-name:__bespoke_marp_transition_osc__!important}::view-transition-new(__bespoke_marp_transition_osc__){opacity:0!important}.bespoke-marp-transition-warming-up::view-transition-group(*),.bespoke-marp-transition-warming-up::view-transition-new(*),.bespoke-marp-transition-warming-up::view-transition-old(*){animation-play-state:paused!important}body,html{height:100%;margin:0}body{background:#000;overflow:hidden}svg.bespoke-marp-slide{content-visibility:hidden;opacity:0;pointer-events:none;z-index:-1}svg.bespoke-marp-slide:not(.bespoke-marp-active) *{view-transition-name:none!important}svg.bespoke-marp-slide.bespoke-marp-active{content-visibility:visible;opacity:1;pointer-events:auto;z-index:0}svg.bespoke-marp-slide.bespoke-marp-active.bespoke-marp-active-ready *{animation-name:__bespoke_marp__!important}@supports not (content-visibility:hidden){svg.bespoke-marp-slide[data-bespoke-marp-load=hideable]{display:none}svg.bespoke-marp-slide[data-bespoke-marp-load=hideable].bespoke-marp-active{display:block}}}@media screen and (prefers-reduced-motion:reduce){svg.bespoke-marp-slide *{view-transition-name:none!important}}@media screen{[data-bespoke-marp-fragment=inactive]{visibility:hidden}body[data-bespoke-view=""] .bespoke-marp-parent,body[data-bespoke-view=next] .bespoke-marp-parent{inset:0;position:absolute}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc{background:#000000a6;border-radius:7px;bottom:50px;color:#fff;contain:paint;display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;left:50%;line-height:0;opacity:1;padding:12px;position:absolute;touch-action:manipulation;transform:translateX(-50%);transition:opacity .2s linear;-webkit-user-select:none;user-select:none;white-space:nowrap;will-change:transform;z-index:1;view-transition-name:__bespoke_marp_transition_osc__}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>*,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>*{margin-left:6px}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>:first-child,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>:first-child{margin-left:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span{opacity:.8}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page]{display:inline-block;min-width:140px;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev]{height:32px;line-height:32px;width:32px}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive{cursor:none}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc{opacity:0;pointer-events:none}body[data-bespoke-view=""] svg.bespoke-marp-slide,body[data-bespoke-view=next] svg.bespoke-marp-slide{height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent{background:#222;display:flex;height:5px;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent+.bespoke-marp-parent{top:5px}body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar{background:#0288d1;flex:0 0 0;transition:flex-basis .2s cubic-bezier(0,1,1,1)}body[data-bespoke-view=next]{background:#0000}body[data-bespoke-view=presenter]{background:#161616}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container{display:grid;font-family:Helvetica,Arial,sans-serif;grid-template:"current dragbar next" minmax(140px,1fr) "current dragbar note" 2fr "info    dragbar note" 3em;grid-template-columns:minmax(3px,var(--bespoke-marp-presenter-split-ratio,66%)) 0 minmax(3px,1fr);height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent{grid-area:current;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide{height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide.bespoke-marp-active{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container{background:#0288d1;cursor:col-resize;grid-area:dragbar;margin-left:-3px;opacity:0;position:relative;transition:opacity .4s linear .1s;width:6px;z-index:10}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container:hover{opacity:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container.active{opacity:1;transition-delay:0s}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container{background:#222;cursor:pointer;display:none;grid-area:next;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container iframe.bespoke-marp-presenter-next{background:#0000;border:0;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container{background:#222;color:#eee;grid-area:note;position:relative;z-index:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper{display:block;inset:0;position:absolute}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons{background:#000000a6;border-radius:4px;bottom:0;display:flex;gap:4px;margin:12px;opacity:0;padding:6px;pointer-events:none;position:absolute;right:0;transition:opacity .2s linear}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons:focus-within,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper:focus-within+.bespoke-marp-presenter-note-buttons,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container:hover .bespoke-marp-presenter-note-buttons{opacity:1;pointer-events:auto}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note{box-sizing:border-box;font-size:calc(1.1em*var(--bespoke-marp-note-font-scale, 1));height:calc(100% - 40px);margin:20px;overflow:auto;padding-right:3px;white-space:pre-wrap;width:calc(100% - 40px);word-wrap:break-word;scrollbar-color:#eeeeee80 #0000;scrollbar-width:thin}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar{width:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-track{background:#0000}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-thumb{background:#eeeeee80;border-radius:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note:empty{pointer-events:none}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:first-child{margin-top:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:last-child{margin-bottom:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container{align-items:center;box-sizing:border-box;color:#eee;display:flex;flex-wrap:nowrap;grid-area:info;justify-content:center;overflow:hidden;padding:0 10px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{box-sizing:border-box;display:block;padding:0 10px;white-space:nowrap;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page{order:2;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page .bespoke-marp-presenter-info-page-text{display:inline-block;min-width:120px;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time{color:#999;order:1;text-align:left}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{color:#999;order:3;text-align:right}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer:hover{cursor:pointer}}@media print{.bespoke-marp-presenter-info-container,.bespoke-marp-presenter-next-container,.bespoke-marp-presenter-note-container{display:none}}</style><style>@charset "UTF-8";@import "https://fonts.bunny.net/css?family=Lato:400,900|Roboto+Mono:400,700&display=swap";div#\:\$p > svg > foreignObject > section{width:1280px;height:720px;box-sizing:border-box;overflow:hidden;position:relative;scroll-snap-align:center center;-webkit-text-size-adjust:100%;text-size-adjust:100%}div#\:\$p > svg > foreignObject > section::after{bottom:0;content:attr(data-marpit-pagination);padding:inherit;pointer-events:none;position:absolute;right:0}div#\:\$p > svg > foreignObject > section:not([data-marpit-pagination])::after{display:none}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1){font-size:2em;margin-block:0.67em}div#\:\$p > svg > foreignObject > section video::-webkit-media-controls{will-change:transform}@page {size:1280px 720px;margin:0}@media print{html, body{background-color:#fff;margin:0;page-break-inside:avoid;break-inside:avoid-page}div#\:\$p > svg > foreignObject > section{page-break-before:always;break-before:page}div#\:\$p > svg > foreignObject > section, div#\:\$p > svg > foreignObject > section *{-webkit-print-color-adjust:exact!important;animation-delay:0s!important;animation-duration:0s!important;color-adjust:exact!important;print-color-adjust:exact!important;transition:none!important}div#\:\$p > svg[data-marpit-svg]{display:block;height:100vh;width:100vw}}div#\:\$p > svg > foreignObject > :where(section){container-type:size}div#\:\$p > svg > foreignObject > section img[data-marp-twemoji]{background:transparent;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em;width:1em}/*!
+ * Marp / Marpit Gaia theme.
+ *
+ * @theme gaia
+ * @author Yuki Hattori
+ *
+ * @auto-scaling true
+ * @size 16:9 1280px 720px
+ * @size 4:3 960px 720px
+ */div#\:\$p > svg > foreignObject > section :is(pre, marp-pre) code.hljs{display:block;overflow-x:auto;padding:1em}div#\:\$p > svg > foreignObject > section code.hljs{padding:3px 5px}div#\:\$p > svg > foreignObject > section .hljs{background:#000;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-comment,div#\:\$p > svg > foreignObject > section .hljs-quote{color:#aeaeae;font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-keyword,div#\:\$p > svg > foreignObject > section .hljs-selector-tag,div#\:\$p > svg > foreignObject > section .hljs-type{color:#e28964}div#\:\$p > svg > foreignObject > section .hljs-string{color:#65b042}div#\:\$p > svg > foreignObject > section .hljs-subst{color:#daefa3}div#\:\$p > svg > foreignObject > section .hljs-link,div#\:\$p > svg > foreignObject > section .hljs-regexp{color:#e9c062}div#\:\$p > svg > foreignObject > section .hljs-name,div#\:\$p > svg > foreignObject > section .hljs-section,div#\:\$p > svg > foreignObject > section .hljs-tag,div#\:\$p > svg > foreignObject > section .hljs-title{color:#89bdff}div#\:\$p > svg > foreignObject > section .hljs-class .hljs-title,div#\:\$p > svg > foreignObject > section .hljs-doctag,div#\:\$p > svg > foreignObject > section .hljs-title.class_{text-decoration:underline}div#\:\$p > svg > foreignObject > section .hljs-bullet,div#\:\$p > svg > foreignObject > section .hljs-number,div#\:\$p > svg > foreignObject > section .hljs-symbol{color:#3387cc}div#\:\$p > svg > foreignObject > section .hljs-params,div#\:\$p > svg > foreignObject > section .hljs-template-variable,div#\:\$p > svg > foreignObject > section .hljs-variable{color:#3e87e3}div#\:\$p > svg > foreignObject > section .hljs-attribute{color:#cda869}div#\:\$p > svg > foreignObject > section .hljs-meta{color:#8996a8}div#\:\$p > svg > foreignObject > section .hljs-formula{background-color:#0e2231;color:#f8f8f8;font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-addition{background-color:#253b22;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-deletion{background-color:#420e09;color:#f8f8f8}div#\:\$p > svg > foreignObject > section .hljs-selector-class{color:#9b703f}div#\:\$p > svg > foreignObject > section .hljs-selector-id{color:#8b98ab}div#\:\$p > svg > foreignObject > section .hljs-emphasis{font-style:italic}div#\:\$p > svg > foreignObject > section .hljs-strong{font-weight:700}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1),div#\:\$p > svg > foreignObject > section :is(h2, marp-h2),div#\:\$p > svg > foreignObject > section :is(h3, marp-h3),div#\:\$p > svg > foreignObject > section :is(h4, marp-h4),div#\:\$p > svg > foreignObject > section :is(h5, marp-h5),div#\:\$p > svg > foreignObject > section :is(h6, marp-h6){margin:.5em 0 0}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1) strong,div#\:\$p > svg > foreignObject > section :is(h2, marp-h2) strong,div#\:\$p > svg > foreignObject > section :is(h3, marp-h3) strong,div#\:\$p > svg > foreignObject > section :is(h4, marp-h4) strong,div#\:\$p > svg > foreignObject > section :is(h5, marp-h5) strong,div#\:\$p > svg > foreignObject > section :is(h6, marp-h6) strong{font-weight:inherit}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h2, marp-h2)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h3, marp-h3)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h4, marp-h4)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h5, marp-h5)::part(auto-scaling),div#\:\$p > svg > foreignObject > section :is(h6, marp-h6)::part(auto-scaling){max-height:580px}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1){font-size:1.8em}div#\:\$p > svg > foreignObject > section :is(h2, marp-h2){font-size:1.5em}div#\:\$p > svg > foreignObject > section :is(h3, marp-h3){font-size:1.3em}div#\:\$p > svg > foreignObject > section :is(h4, marp-h4){font-size:1.1em}div#\:\$p > svg > foreignObject > section :is(h5, marp-h5){font-size:1em}div#\:\$p > svg > foreignObject > section :is(h6, marp-h6){font-size:.9em}div#\:\$p > svg > foreignObject > section blockquote,div#\:\$p > svg > foreignObject > section p{margin:1em 0 0}div#\:\$p > svg > foreignObject > section ol>li,div#\:\$p > svg > foreignObject > section ul>li{margin:.3em 0 0}div#\:\$p > svg > foreignObject > section ol>li>p,div#\:\$p > svg > foreignObject > section ul>li>p{margin:.6em 0 0}div#\:\$p > svg > foreignObject > section code{display:inline-block;font-family:Roboto Mono,monospace;font-size:.8em;letter-spacing:0;margin:-.1em .15em;padding:.1em .2em;vertical-align:baseline}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre){display:block;margin:1em 0 0;overflow:visible}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre) code{box-sizing:border-box;font-size:.7em;margin:0;min-width:100%;padding:.5em}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre)::part(auto-scaling){max-height:calc(580px - 1em)}div#\:\$p > svg > foreignObject > section blockquote{margin:1em 0 0;padding:0 1em;position:relative}div#\:\$p > svg > foreignObject > section blockquote:after,div#\:\$p > svg > foreignObject > section blockquote:before{content:"“";display:block;font-family:Times New Roman,serif;font-weight:700;position:absolute}div#\:\$p > svg > foreignObject > section blockquote:before{left:0;top:0}div#\:\$p > svg > foreignObject > section blockquote:after{bottom:0;right:0;transform:rotate(180deg)}div#\:\$p > svg > foreignObject > section blockquote>:first-child{margin-top:0}div#\:\$p > svg > foreignObject > section mark{background:transparent}div#\:\$p > svg > foreignObject > section table{border-collapse:collapse;border-spacing:0;margin:1em 0 0}div#\:\$p > svg > foreignObject > section table td,div#\:\$p > svg > foreignObject > section table th{border-style:solid;border-width:1px;padding:.2em .4em}div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header,div#\:\$p > svg > foreignObject > section:after{box-sizing:border-box;font-size:66%;height:70px;line-height:50px;overflow:hidden;padding:10px 25px;position:absolute}div#\:\$p > svg > foreignObject > section:after{--marpit-root-font-size:66%;}div#\:\$p > svg > foreignObject > section header{top:0}div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header{left:0;right:0}div#\:\$p > svg > foreignObject > section footer{bottom:0}div#\:\$p > svg > foreignObject > section{background-color:var(--color-background);background-image:linear-gradient(135deg, hsla(0,0%,53%,0), hsla(0,0%,53%,.02) 50%, hsla(0,0%,100%,0) 0, hsla(0,0%,100%,.05));color:var(--color-foreground);font-family:Lato,Avenir Next,Avenir,Trebuchet MS,Segoe UI,sans-serif;font-size:35px;height:720px;letter-spacing:1.25px;line-height:1.35;padding:70px;width:1280px;word-wrap:break-word;--color-background:#fff8e1;--color-background-stripe:rgba(69,90,100,.1);--color-foreground:#455a64;--color-dimmed:#6a7a7d;--color-highlight:#0288d1;}div#\:\$p > svg > foreignObject > section{--marpit-root-font-size:35px;}div#\:\$p > svg > foreignObject > section:after{bottom:0;font-size:80%;right:0}div#\:\$p > svg > foreignObject > section:after{--marpit-root-font-size:80%;}div#\:\$p > svg > foreignObject > section a,div#\:\$p > svg > foreignObject > section mark{color:var(--color-highlight)}div#\:\$p > svg > foreignObject > section code{background:var(--color-dimmed);color:var(--color-background)}div#\:\$p > svg > foreignObject > section :is(h1, marp-h1) strong,div#\:\$p > svg > foreignObject > section :is(h2, marp-h2) strong,div#\:\$p > svg > foreignObject > section :is(h3, marp-h3) strong,div#\:\$p > svg > foreignObject > section :is(h4, marp-h4) strong,div#\:\$p > svg > foreignObject > section :is(h5, marp-h5) strong,div#\:\$p > svg > foreignObject > section :is(h6, marp-h6) strong{color:var(--color-highlight)}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre){background:var(--color-foreground)}div#\:\$p > svg > foreignObject > section :is(pre, marp-pre)>code{background:transparent}div#\:\$p > svg > foreignObject > section blockquote:after,div#\:\$p > svg > foreignObject > section blockquote:before,div#\:\$p > svg > foreignObject > section footer,div#\:\$p > svg > foreignObject > section header,div#\:\$p > svg > foreignObject > section section:after{color:var(--color-dimmed)}div#\:\$p > svg > foreignObject > section table td,div#\:\$p > svg > foreignObject > section table th{border-color:var(--color-foreground)}div#\:\$p > svg > foreignObject > section table thead th{background:var(--color-foreground);color:var(--color-background)}div#\:\$p > svg > foreignObject > section table tbody>tr:nth-child(odd) td,div#\:\$p > svg > foreignObject > section table tbody>tr:nth-child(odd) th{background:var(--color-background-stripe, transparent)}div#\:\$p > svg > foreignObject > section>:first-child,div#\:\$p > svg > foreignObject > section>header:first-child+*{margin-top:0}div#\:\$p > svg > foreignObject > section:where(.invert){--color-background:#455a64;--color-background-stripe:rgba(255,248,225,.1);--color-foreground:#fff8e1;--color-dimmed:#dad8c8;--color-highlight:#81d4fa;}div#\:\$p > svg > foreignObject > section:where(.gaia){--color-background:#0288d1;--color-background-stripe:rgba(255,248,225,.1);--color-foreground:#fff8e1;--color-dimmed:#cce2de;--color-highlight:#81d4fa;}div#\:\$p > svg > foreignObject > section:where(.lead){align-items:stretch;flex-flow:column nowrap;place-content:safe center center}div#\:\$p > svg > foreignObject > section:where(.lead) :is(h1, marp-h1),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h2, marp-h2),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h3, marp-h3),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h4, marp-h4),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h5, marp-h5),div#\:\$p > svg > foreignObject > section:where(.lead) :is(h6, marp-h6){text-align:center}div#\:\$p > svg > foreignObject > section:where(.lead) p{text-align:center}div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h1, marp-h1),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h2, marp-h2),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h3, marp-h3),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h4, marp-h4),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h5, marp-h5),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>:is(h6, marp-h6),div#\:\$p > svg > foreignObject > section:where(.lead) blockquote>p{text-align:left}div#\:\$p > svg > foreignObject > section:where(.lead) ol>li>p,div#\:\$p > svg > foreignObject > section:where(.lead) ul>li>p{text-align:left}div#\:\$p > svg > foreignObject > section:where(.lead) table{margin-left:auto;margin-right:auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-k4miBgVR] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi]{font-size:16px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] li{margin:0.1em 0;line-height:1.25}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] table{font-size:0.72em;margin:0.2em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] td{padding:1px 5px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-PYCHY0fi] img{max-height:270px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DUKIftsp] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD]{font-size:14px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .w1{flex:0 0 69.1%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .w2{flex:0 0 29.3%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .w3{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-8PleJntD] .w4{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .w1{flex:0 0 64.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ARsvLqFZ] .w2{flex:0 0 34.4%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .w1{flex:0 0 48.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .w2{flex:0 0 49.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .w3{flex:0 0 48.4%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-T6gXJvWe] .w4{flex:0 0 50.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi]{font-size:16px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] li{margin:0.1em 0;line-height:1.25}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] table{font-size:0.72em;margin:0.2em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] td{padding:1px 5px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-eekkPyFi] img{max-height:270px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .w1{flex:0 0 71.5%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .w2{flex:0 0 26.9%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .w3{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tD9aiw3D] .w4{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-lgvCJHK9] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-mjzrWF8X] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JQ1hT0Jc] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-ul7fwInb] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9PO2sB9h] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf]{font-size:32px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf]{--marpit-root-font-size: 32px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-K8Wz0kUf] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JdXozlyQ] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Is9c29kw] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1]{font-size:18px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1]{--marpit-root-font-size: 18px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .w1{flex:0 0 54.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .w2{flex:0 0 43.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-vIGWXNC1] .w3{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QwCeJhox] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR]{font-size:14px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] :is(h2, marp-h2){font-size:1.3em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] ul, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] p{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] table{font-size:0.62em;max-width:100%;table-layout:fixed}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] td{padding:0 2px;word-break:break-all}div#\:\$p > svg > foreignObject > section[data-marpit-scope-tOhg6JIR] img{max-height:120px!important}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .w1{flex:0 0 51.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-07ZQINw1] .w2{flex:0 0 47.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo]{font-size:20px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo]{--marpit-root-font-size: 20px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .w1{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .w2{flex:0 0 30.5%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JrqLBPxo] .w3{flex:0 0 68.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .w1{flex:0 0 46.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-pjKjcDef] .w2{flex:0 0 51.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DhPXOs9F] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx]{font-size:14px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] :is(h2, marp-h2){font-size:1.3em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] ul, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] p{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] table{font-size:0.62em;max-width:100%;table-layout:fixed}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] td{padding:0 2px;word-break:break-all}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LKTsgrvx] img{max-height:120px!important}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-JO6IXEA3] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .w1{flex:0 0 48.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-De29ysC0] .w2{flex:0 0 49.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh]{font-size:20px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh]{--marpit-root-font-size: 20px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TRNmqUlh] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-7MKl8lDE] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] img{max-height:190px!important}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] .cell li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] .grid{gap:6px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] .grow{gap:9px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD]{font-size:16px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] li{margin:0.1em 0;line-height:1.25}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] table{font-size:0.72em;margin:0.2em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] td{padding:1px 5px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-9Xk7oZfD] img{max-height:270px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .w1{flex:0 0 53.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .w2{flex:0 0 44.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .w3{flex:0 0 50.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-rvYipfMg] .w4{flex:0 0 47.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd]{font-size:14px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] :is(h2, marp-h2){font-size:1.3em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] ul, div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] p{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] table{font-size:0.62em;max-width:100%;table-layout:fixed}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] td{padding:0 2px;word-break:break-all}div#\:\$p > svg > foreignObject > section[data-marpit-scope-fk8uZbdd] img{max-height:120px!important}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .w1{flex:0 0 47.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-5GNNRW0A] .w2{flex:0 0 50.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O]{font-size:28px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O]{--marpit-root-font-size: 28px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6g6FMh0O] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .w1{flex:0 0 45.5%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xxU7H46S] .w2{flex:0 0 52.9%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI]{font-size:30px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI]{--marpit-root-font-size: 30px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-MOqqgDHI] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT]{font-size:14px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .w1{flex:0 0 45.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .w2{flex:0 0 53.3%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-AtqGY3MT] .w3{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .w1{flex:0 0 39.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-xFDl4KRh] .w2{flex:0 0 59.4%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .w1{flex:0 0 33.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-Iw2hpZpb] .w2{flex:0 0 64.7%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd]{font-size:22px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd]{--marpit-root-font-size: 22px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-VK7g5EMd] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo]{font-size:14px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .w1{flex:0 0 48.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .w2{flex:0 0 50.3%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .w3{flex:0 0 34.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-p5fg2Hlo] .w4{flex:0 0 63.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .w1{flex:0 0 65.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-6iKR74eC] .w2{flex:0 0 32.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo]{font-size:14px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .w1{flex:0 0 55.1%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .w2{flex:0 0 43.3%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .w3{flex:0 0 44.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-DYx35xYo] .w4{flex:0 0 53.6%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW]{font-size:15px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW]{--marpit-root-font-size: 15px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .w1{flex:0 0 48.5%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .w2{flex:0 0 50.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-LfgDasEW] .w3{flex:0 0 100.0%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-QVjpMl3O] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs]{font-size:16px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs]{--marpit-root-font-size: 16px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs]{font-size:14px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs]{--marpit-root-font-size: 14px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] :is(h2, marp-h2){font-size:1.3em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] ul, div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] p{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] li{line-height:1.1;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] table{font-size:0.62em;max-width:100%;table-layout:fixed}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] td{padding:0 2px;word-break:break-all}div#\:\$p > svg > foreignObject > section[data-marpit-scope-CNQFTZUs] img{max-height:120px!important}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs]{font-size:24px;padding:40px 60px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs]{--marpit-root-font-size: 24px;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] ul{margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] li{line-height:1.35;margin:0.2em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] table{font-size:0.82em;margin:0.35em auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] td{padding:2px 7px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] img{max-height:280px!important;object-fit:contain}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .grid{display:flex;flex-direction:column;gap:10px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .grow{display:flex;gap:14px;align-items:flex-start}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell{min-width:0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell ul{margin:0 0 5px;padding-left:1.15em}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell li{line-height:1.28;margin:0.12em 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell table{font-size:0.8em;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell td{padding:2px 3px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell table.wide{table-layout:fixed;width:100%;font-size:0.55em;overflow-wrap:anywhere}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell table.wide th, div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell table.wide td{padding:0 1px}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cell img{display:block;max-width:100%;height:auto;margin:0 auto}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .cap{font-size:0.75em;color:#46627f;margin:4px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] div#\:\$p > svg > foreignObject > section section.cap{--marpit-root-font-size: 0.75em;}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .eq{font-family:"Cambria Math", "Times New Roman", serif;font-style:italic;margin:6px 0}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .w1{flex:0 0 49.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .w2{flex:0 0 49.2%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .w3{flex:0 0 49.8%}div#\:\$p > svg > foreignObject > section[data-marpit-scope-TsVn22Qs] .w4{flex:0 0 48.7%}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]{columns:initial!important;display:block!important;padding:0!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]::before, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"]::after, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"]::before, div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"]::after{display:none!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container]{all:initial;display:flex;flex-direction:row;height:100%;overflow:hidden;width:100%}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction="vertical"]{flex-direction:column}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split] > div[data-marpit-advanced-background-container]{width:var(--marpit-advanced-background-split, 50%)}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split="right"] > div[data-marpit-advanced-background-container]{margin-left:calc(100% - var(--marpit-advanced-background-split, 50%))}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure{all:initial;background-position:center;background-repeat:no-repeat;background-size:cover;flex:auto;margin:0}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure > figcaption{position:absolute;border:0;clip:rect(0, 0, 0, 0);height:1px;margin:-1px;overflow:hidden;padding:0;white-space:nowrap;width:1px}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="content"], div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="pseudo"]{background:transparent!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background="pseudo"], div#\:\$p > svg[data-marpit-svg] > foreignObject[data-marpit-advanced-background="pseudo"]{pointer-events:none!important}div#\:\$p > svg > foreignObject > section[data-marpit-advanced-background-split]{width:100%;height:100%}
+</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="lead" data-theme="gaia" lang="en-US" class="lead" data-marpit-pagination="1" style="--paginate:true;--class:lead;--theme:gaia;" data-marpit-pagination-total="57">
+<h1 id="%E7%AC%AC3%E7%AB%A0-%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF">第3章 指令流水线</h1>
+
+<p><strong>施展</strong><br />
+武汉光电国家研究中心 &amp; 计算机学院<br />
+华中科技大学</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="2" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87">学习目标</h2>
+<ul>
+<li>理解通过微架构实现指令集</li>
+<li>掌握指令流水线原理及性能分析</li>
+<li>掌握和分析指令流水线冲突</li>
+<li>掌握数据冲突原因及解决思路</li>
+<li>掌握分支冲突原因及解决思路</li>
+<li>掌握流水线具体实现方法</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="3" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="%E4%B8%BB%E8%A6%81%E5%86%85%E5%AE%B9">主要内容</h2>
+<ul>
+<li>3.1 指令集实现</li>
+<li>3.2 指令流水线</li>
+<li>3.3 流水线冲突</li>
+<li>3.4 流水线实现</li>
+<li>3.5 浮点流水线</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-marpit-scope-k4miBgVR="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="4" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="31-%E6%8C%87%E4%BB%A4%E9%9B%86%E5%AE%9E%E7%8E%B0">3.1 指令集实现</h2>
+<ul>
+<li>指令集ISA 是软硬件的分界线，指令集的硬件实现称为微架构
+<ul>
+<li>解析指令格式，并执行相应功能</li>
+<li>具体过程对于程序员和软件来说是透明的</li>
+</ul>
+</li>
+<li>微架构
+<ul>
+<li>指令执行流水线、超标量处理（多指令发射）、缓存机制、内存存取调度策略、猜测执行、时钟门、预取机制、电压/频率调节、纠错等功能</li>
+</ul>
+</li>
+<li>保证软件的兼容性，指令集保持不变，但是微架构会不断优化
+<ul>
+<li>早期的处理器设计者主要考虑电路的正确性，当前的处理器设计者主要考虑处理器架构的执行性能、扩展功能、控制能耗和效率提升等方面。</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-marpit-scope-PYCHY0fi="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="5" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="311-%E5%9F%BA%E6%9C%AC%E9%80%BB%E8%BE%91%E7%94%B5%E8%B7%AF">3.1.1 基本逻辑电路</h2>
+<ul>
+<li>微结构硬件由逻辑电路部件构成
+<ul>
+<li>一个逻辑电路实现输入线和输出线的功能映射</li>
+<li>通过真值表描述输入和输出之间的逻辑关系</li>
+<li>进一步分解为基本门电路的组合</li>
+</ul>
+</li>
+<li>传播延迟（propagation delay）
+<ul>
+<li>输入信号的改变导致输出信号的改变，改变过程需要时间</li>
+</ul>
+</li>
+<li>逻辑电路包括
+<ul>
+<li>组合电路：输出严格依赖于输入的组合
+<ul>
+<li>基本门电路（例如与、或、非、异或等）、多路选择器、</li>
+<li>解码器、可编程逻辑阵列等</li>
+</ul>
+</li>
+<li>时序电路：输出依赖于前期的数据输出和当前的数据输入
+<ul>
+<li>锁存器（Latch）和D触发器(Flip-Flop)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-000-2edac065271b.png" alt="" style="width:400px;" /></p>
+<ul>
+<li>逻辑电路模型</li>
+</ul>
+<p><img src="images/ca-ch3/img-001-09c7ebf5b425.png" alt="" style="width:360px;" /></p>
+<ul>
+<li>时序电路</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-marpit-scope-DUKIftsp="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="6" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="311-%E5%9F%BA%E6%9C%AC%E9%80%BB%E8%BE%91%E7%94%B5%E8%B7%AF-1">3.1.1 基本逻辑电路</h2>
+<ul>
+<li>
+<p>组合逻辑和时序路径电路可以构造出更复杂的逻辑电路部件</p>
+</li>
+<li>
+<p>数据存储部件</p>
+<ul>
+<li>(A)是一个32位的指令计数器</li>
+<li>(B)是32位寻址的指令存储器结构</li>
+<li>(C)是32个32位寄存器组，能够实现两端读和单端写</li>
+<li>(D)是32位寻址的数据存储器结构</li>
+</ul>
+</li>
+<li>
+<p>(A)指令计数器    (B)指令存储器                (C)寄存器文件                        (D)数据存储器</p>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-marpit-scope-8PleJntD="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="7" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="312-%E5%A4%84%E7%90%86%E5%99%A8%E5%8D%95%E5%91%A8%E6%9C%9F%E5%AE%9E%E7%8E%B0-%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86">3.1.2 处理器单周期实现-基本原理</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>CPU运行就是自动执行有限状态机</li><li>在当前CPU状态下（Architectural State），读取、执行一条指令及处理相应数据之后，产生新的CPU状态，每个时钟周期执行一步</li><li>从微架构角度来看，处理器硬件对于一条指令的执行进一步分为数据路径和控制路径</li><li>数据路径包含数据存储和计算部件</li><li>指令计数器、指令寄存器、寄存器组、算术逻辑运算单元和主存等单元</li><li>当前所有数据存储单元的值确定了CPU当前系统状态</li><li>控制路径就是控制指令在数据路径中的执行过程</li><li>控制路径中获取指令，并告诉数据路径如何执行这条指令</li><li>控制器根据当前指令，控制指令和数据在数据路径中有序受控流动</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-002-c24aea372835.png" alt />
+<p class="cap">(A) 处理过程</p>
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-003-468323b3494b.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w4">
+<p class="cap">(B) 数据和控制路径</p>
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-marpit-scope-ARsvLqFZ="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="8" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="312-%E5%A4%84%E7%90%86%E5%99%A8%E5%8D%95%E5%91%A8%E6%9C%9F%E5%AE%9E%E7%8E%B0-%E5%9F%BA%E6%9C%AC%E6%89%A7%E8%A1%8C%E8%BF%87%E7%A8%8B">3.1.2 处理器单周期实现-基本执行过程</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>在RISC处理器上执行add rd,rs1,rs2的数据路径和时序</li></ul>
+<p class="cap">第一个阶段</p>
+<p class="eq">MA:=PC means RegSel=PC; RegW=0; RegEn=1; MALd=1</p>
+<p class="cap">第二个阶段</p>
+<p class="eq">B:=Reg[rs2] means RegSel=rs2; RegW=0; RegEn=1; BLd=1</p>
+<p class="eq">A:=Reg[rs1] means RegSel=rs1; RegW=0; RegEn=1; BLd=1</p>
+<p class="cap">第三个阶段</p>
+<p class="eq">Reg[rd]:=A+B means ALUop=Add; ALUEn=1; RegSel=rd; RegW=1</p>
+<p class="cap">最后</p>
+<p class="eq">Reg[rd]=Reg[rs1]+Reg[rs2]</p>
+<p class="eq">PC=PC+4</p>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-004-9a77a0eed637.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-marpit-scope-T6gXJvWe="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="9" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="312-%E5%A4%84%E7%90%86%E5%99%A8%E5%8D%95%E5%91%A8%E6%9C%9F%E5%AE%9E%E7%8E%B0-%E6%95%B0%E6%8D%AE%E5%92%8C%E6%8E%A7%E5%88%B6%E8%B7%AF%E5%BE%84">3.1.2 处理器单周期实现-数据和控制路径</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>简单RISC-V处理器的完整数据路径和控制路径</li></ul>
+</div>
+<div class="cell w2">
+<ul><li>单周期实现处理器中指令执行的五个阶段</li></ul>
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-005-8c647dd965ad.png" alt />
+</div>
+<div class="cell w4">
+<img src="images/ca-ch3/img-006-8d871721a635.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-marpit-scope-eekkPyFi="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="10" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="312-%E5%A4%84%E7%90%86%E5%99%A8%E5%8D%95%E5%91%A8%E6%9C%9F%E5%AE%9E%E7%8E%B0-%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84">3.1.2 处理器单周期实现-关键路径</h2>
+<ul>
+<li>
+<p>单周期处理器中，时钟周期是由最长的指令执行时间决定的</p>
+</li>
+<li>
+<p>需要分析其关键路径(最长组合逻辑电路通道)的总延迟，并做针对性优化</p>
+</li>
+<li>
+<p>也可把一个长时钟周期分解为多个短时钟周期（微指令思想）</p>
+</li>
+<li>
+<p>LOAD指令执行关键路径和延迟</p>
+</li>
+<li>
+<p>不同类型指令的关键路径和延迟</p>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-007-3fd2d48c0e87.png" alt="" style="width:557px;" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">执行阶段</th>
+<th style="text-align:center">IF</th>
+<th style="text-align:center">ID</th>
+<th style="text-align:center">EX</th>
+<th style="text-align:center">MEM</th>
+<th style="text-align:center">WB</th>
+<th style="text-align:center">整体延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">执行部件</td>
+<td style="text-align:center">内存</td>
+<td style="text-align:center">寄存器</td>
+<td style="text-align:center">逻辑运算</td>
+<td style="text-align:center">内存</td>
+<td style="text-align:center">寄存器</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center">R型指令</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">400</td>
+</tr>
+<tr>
+<td style="text-align:center">I型指令</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">400</td>
+</tr>
+<tr>
+<td style="text-align:center">取数据指令</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">600</td>
+</tr>
+<tr>
+<td style="text-align:center">写数据指令</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">550</td>
+</tr>
+<tr>
+<td style="text-align:center">分支</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">350</td>
+</tr>
+<tr>
+<td style="text-align:center">跳转</td>
+<td style="text-align:center">200</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">200</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-marpit-scope-tD9aiw3D="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="11" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="312%E5%A4%84%E7%90%86%E5%99%A8%E5%8D%95%E5%91%A8%E6%9C%9F%E5%AE%9E%E7%8E%B0-%E5%BE%AE%E7%A0%81%E4%BE%8B%E5%AD%90">3.1.2处理器单周期实现-微码例子</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<p class="cap">微码的单总线数据路径实现</p>
+</div>
+<div class="cell w2">
+<p class="cap">微码程序</p>
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<p class="eq">Instruction Fetch: 	MA,A:=PC</p>
+<p class="eq">PC:=A+4</p>
+<ul><li>wait for memory</li></ul>
+<p class="eq">IR:=Mem</p>
+<ul><li>dispatch on opcode</li></ul>
+<p class="eq">ALU:		A:=Reg[rs1]</p>
+<p class="eq">B:=Reg[rs2]</p>
+<p class="eq">Reg[rd]:=ALUOp(A,B)</p>
+<ul><li>goto instruction fetch</li></ul>
+<p class="eq">ALUI:		A:=Reg[rs1]</p>
+<p class="eq">B:=ImmI	  //Sign-extend 12b immediate</p>
+<p class="eq">Reg[rd]:=ALUOp(A,B)</p>
+<ul><li>goto instruction fetch</li></ul>
+</div>
+</div>
+<div class="grow">
+<div class="cell w4">
+<p class="cap">微指令写使用寄存器传输:</p>
+<p class="eq">MA:=PC means RegSel=PC; RegW=0; RegEn=1; MALd=1</p>
+<p class="eq">B:=Reg[rs2] means RegSel=rs2; RegW=0; RegEn=1; BLd=1</p>
+<p class="eq">Reg[rd]:=A+B means ALUop=Add; ALUEn=1; RegSel=rd; RegW=1</p>
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="12" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="32-%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF">3.2 指令流水线</h2>
+<ul>
+<li>单周期实现的不足
+<ul>
+<li>单周期处理器虽然可以实现指令集，但从硬件角度来看，整体利用率不高，并且不同指令执行周期长短不一</li>
+<li>一个部件使用时，其他部件可能完全空闲</li>
+</ul>
+</li>
+<li>为了提升硬件利用率和整体性能，需要引入流水线结构
+<ul>
+<li>使得所有部件都在工作</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="13" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="32-%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF-%E5%AE%9E%E4%BE%8B">3.2 指令流水线-实例</h2>
+<ul>
+<li>
+<p>时间</p>
+</li>
+<li>
+<p>5-stage pipeline CPI≠5!!!</p>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-marpit-scope-lgvCJHK9="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="14" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="321-%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%A6%82%E5%BF%B5">3.2.1 流水线概念</h2>
+<ul>
+<li>在计算机流水线中，流水线中的每个步骤执行指令的一个处理环节，不同步骤能够并行执行不同指令的相应操作。每一步骤称为流水级或流水段</li>
+<li>流水级前后相连形成流水线，指令从一端进入，依次通过流水级，在另一端流出</li>
+<li>所有流水级都必须同时工作，处理器周期的长度由最缓慢流水线级所需时间决定</li>
+<li>指令执行吞吐率非流水线=1/(T+R)</li>
+<li>指令执行吞吐率流水线=1/(T/K+R)</li>
+</ul>
+<p><img src="images/ca-ch3/img-009-3016e0f27fed.png" alt="" style="width:400px;" /></p>
+<p><img src="images/ca-ch3/img-008-25c98c675768.png" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-marpit-scope-mjzrWF8X="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="15" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="322-risc%E6%B5%81%E6%B0%B4%E7%BA%BF">3.2.2 RISC流水线</h2>
+<ul>
+<li>以 RISC-V 整数流水线为例，实现载入、存储、分支和 ALU 指令类型</li>
+<li>五阶段指令执行过程
+<ul>
+<li>分为指令获取阶段IF，指令解码/读寄存器阶段ID，逻辑运算阶段EX，存取内存阶段MEM和写寄存器阶段WB</li>
+<li>每条指令仍需要 5 个周期才能执行完成，但在每个时钟周期内， 5 个流水线段执行 5 条的不同指令。其性能最多可达到非流水线处理器的 5 倍</li>
+</ul>
+</li>
+<li>每条指令的上下文数据随着指令一起流动
+<ul>
+<li>需要引入几个不属于计算机指令集定义的临时寄存器，用于保存级间临时数据</li>
+<li>流水线时空图</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-010-82022dbdb86d.png" alt="" style="width:400px;" /></p>
+<p><img src="images/ca-ch3/img-011-ed169905f7db.png" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-marpit-scope-JQ1hT0Jc="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="16" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="322-risc%E6%B5%81%E6%B0%B4%E7%BA%BF-%E6%B5%81%E6%B0%B4%E5%8F%8A%E5%A4%84%E7%90%86%E8%BF%87%E7%A8%8B">3.2.2 RISC流水线-流水及处理过程</h2>
+<ul>
+<li>
+<p>（1）指令提取周期（IF）</p>
+</li>
+<li>
+<p>（2）指令译码/寄存器提取周期（ID）</p>
+</li>
+<li>
+<p>（3）执行/有效地址周期（EX）</p>
+</li>
+<li>
+<p>IR←Mem[PC];</p>
+</li>
+<li>
+<p>NPC←PC+4;</p>
+</li>
+<li>
+<p>A←Regs[rs1];</p>
+</li>
+<li>
+<p>B←Regs[rs2];</p>
+</li>
+<li>
+<p>Imm←符号扩展IR中的立即数;</p>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-012-0c96e5e2256a.png" alt="" style="width:574px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-marpit-scope-ul7fwInb="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="17" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="322-risc%E6%B5%81%E6%B0%B4%E7%BA%BF-%E6%B5%81%E6%B0%B4%E7%BA%A7%E5%A4%84%E7%90%86%E8%BF%87%E7%A8%8B">3.2.2 RISC流水线-流水级处理过程</h2>
+<ul>
+<li>
+<p>（4）存储访问周期（MEM）</p>
+</li>
+<li>
+<p>（5）写回周期(WB）</p>
+</li>
+<li>
+<p>LMD←Mem[ALUOutput] or</p>
+</li>
+<li>
+<p>Mem[ALUOutput]←B;</p>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-013-59a917913947.png" alt="" style="width:786px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-marpit-scope-9PO2sB9h="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="18" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="322-risc%E6%B5%81%E6%B0%B4%E7%BA%BF-%E5%85%B7%E6%9C%89%E6%AE%B5%E7%BA%A7%E5%AF%84%E5%AD%98%E5%99%A8%E7%9A%84%E4%BA%94%E6%AE%B5%E6%B5%81%E6%B0%B4%E7%BA%BF">3.2.2 RISC流水线-具有段级寄存器的五段流水线</h2>
+<ul>
+<li>段级寄存器的五段流水线
+<ul>
+<li>级间寄存器、多路选择器</li>
+</ul>
+</li>
+<li>每个流水阶段上的事件</li>
+</ul>
+<p><img src="images/ca-ch3/img-014-6fc4bf9b5e76.png" alt="" style="width:507px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-marpit-scope-K8Wz0kUf="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="19" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="322-risc%E6%B5%81%E6%B0%B4%E7%BA%BF-%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%8A%BD%E8%B1%A1%E5%9B%BE">3.2.2 RISC流水线-流水线抽象图</h2>
+<ul>
+<li>
+<p>流水线处理结构特征</p>
+<ul>
+<li>从时空图角度抽象</li>
+<li>从流水线控制处理过程抽象
+<ul>
+<li>控制路径</li>
+<li>数据路径</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>(A)流水线时空图抽象表示                            (B)流水线处理抽象表示</p>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-marpit-scope-JdXozlyQ="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="323%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%83%BD">3.2.3流水线基本性能</h2>
+<ul>
+<li>流水线中流水级之间的失衡和流水化开销会限制流水线深度</li>
+<li>流水线时钟周期包含流水线寄存器延迟和时钟偏差</li>
+</ul>
+<p><img src="images/ca-ch3/img-015-6c5c693e9482.png" alt="" style="width:604px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="323%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%83%BD-%E4%BE%8B%E9%A2%98">3.2.3流水线基本性能-例题</h2>
+<p><img src="images/ca-ch3/img-016-5c363c59a9d5.png" alt="" style="width:677px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-marpit-scope-Is9c29kw="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="33-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%86%B2%E7%AA%81">3.3 流水线冲突</h2>
+<ul>
+<li>现实流水线中存在指令之间的冲突（hazard），达不到理想加速比
+<ul>
+<li>hazard表达有潜在冲突的可能，只有特定情况才会发生，一些书中翻译为冒险，但为清晰表达冒险本质上来源于各类潜在冲突，本书表达为冲突</li>
+</ul>
+</li>
+<li>主要有三类流水线冲突
+<ul>
+<li>结构冲突，多条指令重叠执行时，同时竞争某一硬件部件，从而导致结构冲突。</li>
+<li>数据冲突，并发执行的前后指令访问相同的数据，可能导致数据冲突。</li>
+<li>控制冲突，分支指令及其他改变程序计数器的指令会改变指令流，导致控制冲突。</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-marpit-scope-vIGWXNC1="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="23" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="331-%E6%9C%89%E5%81%9C%E9%A1%BF%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%80%A7%E8%83%BD">3.3.1 有停顿流水线性能</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>为了避免冲突，流水线控制经常停顿一些指令的执行，让其他指令能够继续执行</li><li>一般原则是后面的指令让前面的指令先执行</li><li>在流水线中，当一条指令被停顿时，之前的指令继续执行，而其后的所有指令也被停顿，这也会导致指令发射暂停，导致流水线性能下降</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-018-b15f67cfeffc.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-017-3112a9ce8f7a.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-marpit-scope-QwCeJhox="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="24" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="332-%E7%BB%93%E6%9E%84%E5%86%B2%E7%AA%81">3.3.2 结构冲突</h2>
+<ul>
+<li>结构冲突是指流水线方式工作时，多条并发指令组合存在硬件资源冲突</li>
+<li>解决方法
+<ul>
+<li>增加空间并行度（增加硬件资源）</li>
+<li>增加时间并行度（细化流程进行流水化）</li>
+<li>停顿指令</li>
+</ul>
+</li>
+<li>单内存端口结构冲突
+<ul>
+<li>指令和数据提供独立的存储器访问</li>
+<li>分离指令缓存和数据缓存（Harvard结构）</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-019-a12495a68360.png" alt="" style="width:512px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="25" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="332-%E7%BB%93%E6%9E%84%E5%86%B2%E7%AA%81-%E4%BE%8B%E9%A2%98">3.3.2 结构冲突-例题</h2>
+<p><img src="images/ca-ch3/img-020-7ab3115debe4.png" alt="" style="width:535px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-marpit-scope-tOhg6JIR="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="26" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="333-%E6%95%B0%E6%8D%AE%E5%86%B2%E7%AA%81">3.3.3 数据冲突</h2>
+<ul>
+<li>数据冲突就是流水线中前后指令存取操作数的时序不同于程序顺序执行的时序</li>
+<li>三种数据冲突
+<ul>
+<li>I1读、I2写（简写为WAR）</li>
+<li>I1写、I2读（简写为RAW）</li>
+<li>I1写、I2写（简写为WAW）</li>
+<li>RAR没有影响</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-022-c7b32bb2ac7c.png" alt="" style="width:596px;" /></p>
+<p><img src="images/ca-ch3/img-023-7f5f0790b8ee.png" alt="" style="width:619px;" /></p>
+<p><img src="images/ca-ch3/img-021-ad1e81918474.png" alt="" style="width:309px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-marpit-scope-07ZQINw1="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="27" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="333-%E6%95%B0%E6%8D%AE%E5%86%B2%E7%AA%81-%E9%87%8D%E5%AE%9A%E5%90%91ex">3.3.3 数据冲突-重定向EX</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>一种消除真数据相关的方法是重定向（forwarding）技术，也称为转发、旁路或者短路</li><li>来自EX/MEM和MEM/WB流水线寄存器的ALU结果总是被会送到ALU的输入端</li><li>转发硬件检测到前ALU操作已经对当前ALU操作的源寄存器进行了写入操作，则控制逻辑选择转发结果作为ALU输入，而不是选择从寄存器堆中读取的值</li><li>采用转发技术后，如果sub停顿，则add将会完成，不会触发旁路。当两条指令之间发生中断时，这关系同样成立</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-024-d20162d8d73a.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-marpit-scope-JrqLBPxo="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="28" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="333-%E6%95%B0%E6%8D%AE%E5%86%B2%E7%AA%81-%E9%87%8D%E5%AE%9A%E5%90%91mem">3.3.3 数据冲突-重定向MEM</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>转发技术加以推广，将结果直接传送给需要它的功能单元</li></ul>
+<p class="cap">MEM级也可能需要定向技术</p>
+</div>
+</div>
+<div class="grow">
+<div class="cell w2">
+<img src="images/ca-ch3/img-025-d49b8f571563.png" alt />
+</div>
+<div class="cell w3">
+<img src="images/ca-ch3/img-026-a59ea9fb4277.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-marpit-scope-pjKjcDef="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="29" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="333-%E6%95%B0%E6%8D%AE%E5%86%B2%E7%AA%81-%E5%81%9C%E9%A1%BF">3.3.3 数据冲突-停顿</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>不是所有数据冲突都可以通过旁路方式处理</li></ul>
+<img src="images/ca-ch3/img-027-688d16376342.png" alt />
+<img src="images/ca-ch3/img-028-a1a38c5aad86.png" alt />
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-029-fa6e70bb6770.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-marpit-scope-DhPXOs9F="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="30" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="334-%E5%88%86%E6%94%AF%E5%86%B2%E7%AA%81">3.3.4 分支冲突</h2>
+<ul>
+<li>条件分支
+<ul>
+<li>分支必须执行之后，才能确定下一条指令</li>
+<li>分支成功导致后续指令作废，需要从分支目标读取新指令（3个周期延迟，2个停顿）</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-030-4d854e70e331.png" alt="" style="width:812px;" /></p>
+<p><img src="images/ca-ch3/img-031-9cd691e349d5.png" alt="" style="width:516px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-marpit-scope-LKTsgrvx="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="31" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="334-%E5%88%86%E6%94%AF%E5%86%B2%E7%AA%81-%E9%99%8D%E4%BD%8E%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%88%86%E6%94%AF%E4%BB%A3%E4%BB%B7">3.3.4 分支冲突-降低流水线分支代价</h2>
+<ul>
+<li>确定分支方向和分支目标地址的工作放到 ID 阶段完成
+<ul>
+<li>尽早确定分支（1个周期停顿）</li>
+</ul>
+</li>
+<li>分支处理机制
+<ul>
+<li>
+<p>停顿机制</p>
+</li>
+<li>
+<p>预测分支不成功</p>
+</li>
+<li>
+<p>预测分支成功</p>
+</li>
+<li>
+<p>隐藏分支延迟、分支延迟槽</p>
+</li>
+<li>
+<p>预测分支不成功</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-032-266278d3da55.png" alt="" style="width:400px;" /></p>
+<ul>
+<li>
+<p>IF/ID.NPC,PC←if((ID/EX.opcode==branch)&amp;ID/EX.cond){ ID/EX.ALUOutput}else{PC+4}</p>
+<ul>
+<li>分支延迟槽</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-033-a420551d37f9.png" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="32" data-marpit-scope-JO6IXEA3="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="32" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="334-%E5%88%86%E6%94%AF%E5%86%B2%E7%AA%81-%E5%88%86%E6%94%AF%E5%BB%B6%E8%BF%9F%E6%A7%BD">3.3.4 分支冲突-分支延迟槽</h2>
+<p><img src="images/ca-ch3/img-034-763db1d45878.png" alt="" style="width:504px;" /></p>
+<ul>
+<li>(a)来自分支之前                  (b)来自目标                   (c)来自不成功指令</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="33" data-marpit-scope-De29ysC0="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="33" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="334-%E5%88%86%E6%94%AF%E5%86%B2%E7%AA%81-%E5%88%86%E6%94%AF%E7%9A%84%E6%80%A7%E8%83%BD%E5%BD%B1%E5%93%8D">3.3.4 分支冲突-分支的性能影响</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<img src="images/ca-ch3/img-035-1bb68efd5acf.png" alt />
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-036-7bec9ee38143.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="34" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="34" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B">3.3.5 分支预测</h2>
+<ul>
+<li>当流水线变深，且分支潜在代价增加时，需更有效的方式来预测分支
+<ul>
+<li>编译时静态分支预测</li>
+<li>运行时动态分支预测</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="35" data-marpit-scope-TRNmqUlh="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="35" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E9%9D%99%E6%80%81%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B">3.3.5 分支预测-静态分支预测</h2>
+<ul>
+<li>优化编译时分支预测的一种重要方式是分析先前运行过程收集的实际分支行为（Trace过程），根据结果对于分支进行静态预测
+<ul>
+<li>经常表现为双峰分布</li>
+<li>不同类型的分支经常明显偏向于成功或不成功两种情况之一</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-037-6694b70ad05a.png" alt="" style="width:540px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-marpit-scope-7MKl8lDE="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="36" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E5%8A%A8%E6%80%81%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B">3.3.5 分支预测-动态分支预测</h2>
+<ul>
+<li>标识分支：当分支流不断到达时，通过分支地址识别分支，记录分支历史信息</li>
+<li>预测分支：设计分支预测器对于每个分支进行预测</li>
+<li>反馈修正：在分支确定之后，通过反馈更新分支预测器（一种机器学习的方法）</li>
+</ul>
+<p><img src="images/ca-ch3/img-038-fb48f763abe5.png" alt="" style="width:593px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="37" data-marpit-scope-9Xk7oZfD="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="37" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E5%88%86%E6%94%AF%E5%8E%86%E5%8F%B2%E8%A1%A8bht">3.3.5 分支预测-分支历史表（BHT）</h2>
+<ul>
+<li>分支历史表是一个小型存储器，根据分支指令地址的低位部分进行索引</li>
+<li>每个分支预测记录包含N位(bit),记录该分支最近是否成功，如果预测错误就会修改这个预测位并存回</li>
+<li>1位分支历史预测机制在一次循环中可能会得到两次错误预测</li>
+<li>可以采用多位，例如2位分支历史表</li>
+</ul>
+<p><img src="images/ca-ch3/img-039-703655de3a7d.png" alt="" style="width:400px;" /></p>
+<p><img src="images/ca-ch3/img-040-4665b057de1f.png" alt="" style="width:400px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="38" data-marpit-scope-rvYipfMg="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="38" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E5%88%86%E6%94%AF%E5%8E%86%E5%8F%B2%E8%A1%A8%E6%95%88%E6%9E%9C">3.3.5 分支预测-分支历史表效果</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<img src="images/ca-ch3/img-041-e79d5b92cfc8.png" alt />
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-042-7453a59f3c10.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<ul><li>对于SPEC89基准测试，4096项2位预测缓冲区的预测准确度</li></ul>
+</div>
+<div class="cell w4">
+<ul><li>对于SPEC89基准测试在4096项2位预测缓冲区与无限缓冲区下的预测准确度对比</li></ul>
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="39" data-marpit-scope-fk8uZbdd="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="39" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E5%88%86%E6%94%AF%E7%9B%AE%E6%A0%87%E7%BC%93%E5%AD%98">3.3.5 分支预测-分支目标缓存</h2>
+<ul>
+<li>仅能成功预测分支，没有分支目标地址，无法降低流水线分支代价
+<ul>
+<li>如果能尽早识别分支指令，预测其分支成功，且知道相应 PC 地址</li>
+<li>那就可以将分支代价降为零</li>
+</ul>
+</li>
+<li>分支目标缓存：缓存一条分支之后下一条指令的预测地址</li>
+</ul>
+<p><img src="images/ca-ch3/img-044-6da9016b2208.png" alt="" style="width:397px;" /></p>
+<p><img src="images/ca-ch3/img-043-390af6ed25d5.png" alt="" style="width:517px;" /></p>
+<ul>
+<li>五级流水线使用分支目标缓冲区流程</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-marpit-scope-5GNNRW0A="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E5%AE%9E%E4%BE%8B">3.3.5 分支预测-实例</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>若要评估一个分支目标缓冲区的工作情况，必须首先判断所有可能情况的代价：</li></ul>
+<img src="images/ca-ch3/img-045-039fffbd2543.png" alt />
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-046-8e27c55a8483.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="41" data-marpit-scope-6g6FMh0O="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="41" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="335-%E5%88%86%E6%94%AF%E9%A2%84%E6%B5%8B-%E8%BF%94%E5%9B%9E%E5%9C%B0%E5%9D%80%E5%92%8C%E9%9B%86%E6%88%90%E6%8F%90%E5%8F%96">3.3.5 分支预测-返回地址和集成提取</h2>
+<ul>
+<li>返回地址预测器
+<ul>
+<li>高级语言程序中的间接过程调用、选择或case语句、FORTRAN计算的goto语句等都会产生间接跳转，从而改变指令顺序执行模式</li>
+</ul>
+</li>
+<li>集成指令提取单元
+<ul>
+<li>虑多发射处理器，它在单个周期内同时发射多条指令，就需要一个集成了多种功能的集成指令提取单元，作为独立的功能单元，为后续流水单元提供指令</li>
+<li>集成分支预测</li>
+<li>指令预取</li>
+<li>指令缓存访问</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="42" data-marpit-scope-xxU7H46S="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="42" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="341-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%AE%9E%E7%8E%B0-risc%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%8E%A7%E5%88%B6">3.4.1 流水线实现-RISC流水线控制</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<p class="cap">流水线控制实现</p>
+<ul><li>为了控制这一简单流水线，需要设定4个多路选择器的控制方式</li><li>ALU级的2个多路选择器根据指令类型设定，由ID/EX寄存器的IR字段确定</li><li>将一条指令从ID段移入EX段的过程通常称为指令发射，EX段及后面的指令称为已发射</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-047-48a237d1232b.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-marpit-scope-MOqqgDHI="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="341-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%AE%9E%E7%8E%B0-%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%BA%92%E9%94%81">3.4.1 流水线实现-流水线互锁</h2>
+<ul>
+<li>当使用载入结果的指令位于ID级时，检测到互锁的逻辑</li>
+<li>一旦检测到冲突，控制单元必须插入流水线停顿，并防止IF和ID级中的指令继续前进</li>
+</ul>
+<p><img src="images/ca-ch3/img-048-a6ab148a0dac.png" alt="" style="width:880px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="44" data-marpit-scope-AtqGY3MT="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="44" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="341-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%AE%9E%E7%8E%B0-%E6%B5%81%E6%B0%B4%E7%BA%BF%E9%87%8D%E5%AE%9A%E5%90%91%E5%AE%9E%E7%8E%B0">3.4.1 流水线实现-流水线重定向实现</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>实现重定向逻辑，关键是要注意到流水线寄存器中既包含了要重定向的数据，也包含了源、目标寄存器字段</li><li>可以从ALU结果（EX/MEM中或MEM/WB中）或从MEM/WB中的载入结果向两个ALU输入重定向数据（供EX中的指令使用）</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-049-a0d220685a9f.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-050-98d934d00393.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="45" data-marpit-scope-xFDl4KRh="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="45" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="342-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86-%E5%BC%82%E5%B8%B8%E7%B1%BB%E5%9E%8B">3.4.2 异常处理-异常类型</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<p class="cap">异常处理也会改变控制流</p>
+<ul><li>当很多类型的事件会导致异常，中断当前指令的执行</li></ul>
+<p class="cap">包括以下多种情况：</p>
+<ul><li>1)I/O设备处理; 2)用户程序调用操作系统服务；3)跟踪指令执行；4)断点（程序员请求的中断）；5)整数算术溢出；6)浮点算术异常；7)页面错误（不在主存储器中）；8)(在需要对齐时）存储器访问未对齐；9)违反存储器保护规则；10)使用未定义或未实现的指令；11)硬件故障；12)电源故障</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-051-805b41a546e2.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="46" data-marpit-scope-Iw2hpZpb="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="46" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="342-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86-%E5%BC%82%E5%B8%B8%E5%88%86%E7%B1%BB">3.4.2 异常处理-异常分类</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<p class="cap">同步与异步</p>
+<p class="cap">用户请求与强制</p>
+<p class="cap">程序可屏蔽与用户不可屏蔽</p>
+<p class="cap">指令内部与指令之间</p>
+<p class="cap">恢复与终止</p>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-052-9a9b53291016.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="47" data-marpit-scope-VK7g5EMd="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="47" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="342-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86-%E5%81%9C%E6%AD%A2%E5%92%8C%E6%81%A2%E5%A4%8D%E6%89%A7%E8%A1%8C">3.4.2 异常处理-停止和恢复执行</h2>
+<ul>
+<li>异常处理难点是：（1）可能乱序发生；（2）必须可以正确返回</li>
+<li>在发生异步时，流水线控制可以采取以下步骤安全地保存流水线状态
+<ul>
+<li>在下一个IF向流水线中强制插入一个自陷指令</li>
+<li>在选中该自陷指令之前，禁止错误指令的所有写入操作，禁止流水线中后续所有指令的写入操作</li>
+<li>在操作系统的异常处理例程接收控制权之后，它会立即保存故障指令的PC，后面从异常返回时会用到这个值</li>
+</ul>
+</li>
+<li>在处理异常之后，通过重新加载PC并重启指令流从异常中返回，并继续执行原指令</li>
+<li>精确异常处理能力
+<ul>
+<li>如果流水线可以停止，使错误指令之前的指令能够完成，使其之后的指令可以从头重新启动</li>
+<li>硬件实现</li>
+<li>硬件辅以一定的软件实现</li>
+</ul>
+</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="48" data-marpit-scope-p5fg2Hlo="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="48" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="342-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86-risc%E7%9A%84%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">3.4.2 异常处理-RISC的异常处理</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>RISC-V流水级，以及每一级中可能发生的异常</li><li>采用流水化时，由于有多条指令重叠执行，同一时钟周期中可能出现多个异常</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-054-b62af765ecc4.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-053-50fd9c7ba566.png" alt />
+</div>
+<div class="cell w4">
+<img src="images/ca-ch3/img-055-575d89b3e94d.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="49" data-marpit-scope-6iKR74eC="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="49" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="35-%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF-351%E5%A4%9A%E5%91%A8%E6%9C%9F%E6%B5%81%E6%B0%B4%E7%BA%BF">3.5 浮点流水线-3.5.1多周期流水线</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>浮点需要执行多个周期或耗费大量逻辑电路单周期实现</li></ul>
+<p class="cap">浮点多周期流水线实现</p>
+<ul><li>重复使用EX单元</li><li>计算过程进一步流水化</li><li>假定RISC-V实现中有以下4个独立的功能单元</li><li>整型数据处理单元，处理载入和存储、整型ALU操作和分支操作。</li><li>浮点与整数乘法器。</li><li>浮点加法器，处理浮点加、减和转换</li><li>浮点和整型除法器</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-056-fc9704c0f7c5.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="50" data-marpit-scope-DYx35xYo="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="50" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="351-%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF-%E5%90%AF%E5%8A%A8%E8%B7%9D%E7%A6%BB">3.5.1 浮点流水线-启动距离</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>EX段设计成流水方式，允许浮点计算部件的流水化，并允许多个操作重叠进行</li><li>通常不能一个周期发射一条指令，而是有启动间隔（或称重复间隔）</li><li>起始间隔或重复间隔是指在发出两个特定类型的操作之间必须间隔的周期数</li></ul>
+</div>
+<div class="cell w2">
+<img src="images/ca-ch3/img-058-20d851df1e66.png" alt />
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-057-681c19abcb1b.png" alt />
+</div>
+<div class="cell w4">
+<img src="images/ca-ch3/img-059-00d1f9220483.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="51" data-marpit-scope-LfgDasEW="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="51" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="351-%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF-%E9%95%BF%E5%BB%B6%E8%BF%9F%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%AD%E7%9A%84%E5%86%B2%E7%AA%81%E4%B8%8E%E9%87%8D%E5%AE%9A%E5%90%91">3.5.1 浮点流水线-长延迟流水线中的冲突与重定向</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<p class="cap">冲突检测与重定向：</p>
+<ul><li>因为除法单元未被完全流水化，所以可能发生结构冲突。需要对这些冲突进行检测，冲突消除后，发射停顿指令。</li><li>因为指令的运行时间不同，所以一个周期内可能有多个寄存器写。</li><li>由于指令不会按序到达WB,所以有可能存在写后写(WAW)冲突。注意，由于寄存器读总是在ID中发生，所以不可能存在读后写(WAR)冲突。</li><li>指令的完成顺序可能不同于其发射顺序，乱序执行问题在下一章讨论。</li><li>由于操作的延迟较长，所以RAW冲突的停顿将会变得更为频繁。</li><li>由于操作延迟增长而导致停顿增加，基本上与整数流水线一样。首先研究RAW冲突的可能影响。表3.19给出了一个典型浮点代码序列和最终的停顿。</li></ul>
+</div>
+<div class="cell w2">
+<ul><li>一个典型浮点代码序列展示了因为RAW冲突导致的停顿</li></ul>
+<img src="images/ca-ch3/img-060-5bffd867e6ac.png" alt />
+<ul><li>3条指令希望同时对浮点寄存器堆执行写回操作，如时钟周期11所示</li></ul>
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-061-1c35de0ad446.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="52" data-marpit-scope-QVjpMl3O="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="52" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="351-%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF-%E4%BF%9D%E6%8C%81%E7%B2%BE%E7%A1%AE%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">3.5.1 浮点流水线-保持精确异常处理</h2>
+<ul>
+<li>指令的完成顺序可能不同于其发射顺序</li>
+<li>假定在fadd.d已经完成而fdiv.d还未完成时，fsub.d导致了浮点算术异常，会出现不精确异常</li>
+<li>三种可能方法来处理乱序完成情况
+<ul>
+<li>忽略问题，容忍非精确异常</li>
+<li>缓冲操作的结果</li>
+<li>允许异常变得不十分精确，但保存足够的信息，以便陷阱处理例程可以生成精确的异常序列</li>
+</ul>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-062-d0ee0e4e6407.png" alt="" style="width:260px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="53" data-marpit-scope-CNQFTZUs="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="53" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="352-%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%AE%9E%E4%BE%8B">3.5.2 浮点流水线实例</h2>
+<ul>
+<li>
+<p>R4000浮点流水线中使用的8个流水级</p>
+</li>
+<li>
+<p>浮点运算的延迟和初始间隔都取决于给定运算必须使用的浮点功能级</p>
+</li>
+</ul>
+<p><img src="images/ca-ch3/img-064-b00b745cfcaa.png" alt="" style="width:582px;" /></p>
+<p><img src="images/ca-ch3/img-063-1d0978abed9f.png" alt="" style="width:486px;" /></p>
+<ul>
+<li>在时钟周期0发射的浮点乘法在后面跟有一个在时钟周期1和时钟周期7之间发射的单个浮点加时钟周期</li>
+</ul>
+<p><img src="images/ca-ch3/img-065-925cf42e594f.png" alt="" style="width:582px;" /></p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="54" data-marpit-scope-TsVn22Qs="" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="54" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="352%E6%B5%AE%E7%82%B9%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%AE%9E%E4%BE%8B-%E5%A4%9A%E7%A7%8D%E6%B5%AE%E7%82%B9%E6%8C%87%E4%BB%A4%E5%BA%8F%E5%88%97%E7%9A%84%E6%97%B6%E7%A9%BA%E5%9B%BE">3.5.2浮点流水线实例-多种浮点指令序列的时空图</h2>
+<div class="grid">
+<div class="grow">
+<div class="cell w1">
+<ul><li>在加法之后发射的乘法总是可以无停顿继续进行，这是因为较长指令到达共享流水段之前，较短指令会清空它们</li></ul>
+</div>
+<div class="cell w2">
+<ul><li>如果加法指令在浮点除法指令结束时启动，该浮点除法可能导致该加法指令的停顿时钟周期</li></ul>
+</div>
+</div>
+<div class="grow">
+<div class="cell w3">
+<img src="images/ca-ch3/img-066-dd680c8257ef.png" alt />
+<p class="cap">双精度之后跟着双精度除</p>
+<img src="images/ca-ch3/img-067-d273543575e5.png" alt />
+</div>
+<div class="cell w4">
+<img src="images/ca-ch3/img-068-205c90b6a812.png" alt />
+</div>
+</div>
+</div>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="55" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="55" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="%E6%9C%AC%E7%AB%A0%E9%99%84%E5%BD%95">本章附录</h2>
+<ul>
+<li>附录 C 进一步补充了流水线相关的知识，并按照本章相关主题进行了分类</li>
+<li>在附录 C.3 添加描述了分支预测实例</li>
+<li>在附录 C.4 在流水线实现部分扩展讨论了流水线的异常处理，</li>
+<li>在附录 C.5 增加介绍了浮点流水线。</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="56" data-paginate="true" data-theme="gaia" lang="en-US" data-marpit-pagination="56" style="--paginate:true;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93">本章小结</h2>
+<p>本章知识结构回顾：</p>
+<ul>
+<li>3.1 指令集实现</li>
+<li>3.2 指令流水线</li>
+<li>3.3 流水线冲突</li>
+<li>3.4 流水线实现</li>
+<li>3.5 浮点流水线</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="57" data-paginate="true" data-class="lead" data-theme="gaia" lang="en-US" class="lead" data-marpit-pagination="57" style="--paginate:true;--class:lead;--theme:gaia;" data-marpit-pagination-total="57">
+<h2 id="%E4%B9%A0%E9%A2%98">习题</h2>
+</section>
+<script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver(((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()}))}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame((()=>{t.style.display=""})))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=Symbol();let l;const c="marpitSVGPolyfill:setZoomFactor,",d=Symbol(),h=Symbol();const g=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[u]:[],i={then:e=>(t?(async()=>{if(void 0===l){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise((t=>{i.addEventListener("load",(()=>t()))}));i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),l=e.getImageData(5,5,1,1).data[3]<128}return l})().then((t=>{null==e||e(t?[u]:[])})):null==e||e([]),i)};return Object.assign(e,i)};let p,m;function u(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[h]||(Object.defineProperty(window,h,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",(({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(c)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(m=i)}}catch(t){console.error(t)}})));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),(t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||m||t.currentScale||1;p!==a&&(p=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}})),!1!==n&&Array.from(e.querySelectorAll("iframe"),(({contentWindow:t})=>{null==t||t.postMessage(`${c}${n}`,"null"===window.origin?"*":window.origin)}))}function v({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[d])return t[d];let e=!0;const i=()=>{e=!1,delete t[d]};Object.defineProperty(t,d,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await g()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}p=1,m=void 0;const w=Symbol(),b=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,a=t[n].proto();(o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o))&&a!==HTMLElement?i||customElements.define(s,r(a,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach((t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)})))}window[a]=!0})(e),e[w])return e[w];const i=v({target:e}),n=()=>{i(),delete e[w]},l=Object.assign(n,{cleanup:n,update:()=>b(e)});return Object.defineProperty(e,w,{configurable:!0,value:l}),l},y=document.currentScript;b(y?y.getRootNode():document)}();
+</script></foreignObject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.2.3/lib/bespoke.js.LICENSE.txt */
+!function(){"use strict";function e(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var t,n,r=(n||(n=1,t={from:function(e,t){var n,r=1===(e.parent||e).nodeType?e.parent||e:document.querySelector(e.parent||e),o=[].filter.call("string"==typeof e.slides?r.querySelectorAll(e.slides):e.slides||r.children,function(e){return"SCRIPT"!==e.nodeName}),a={},i=function(e,t){return(t=t||{}).index=o.indexOf(e),t.slide=e,t},s=function(e,t){a[e]=(a[e]||[]).filter(function(e){return e!==t})},c=function(e,t){return(a[e]||[]).reduce(function(e,n){return e&&!1!==n(t)},!0)},l=function(e,t){o[e]&&(n&&c("deactivate",i(n,t)),n=o[e],c("activate",i(n,t)))},d=function(e,t){var r=o.indexOf(n)+e;c(e>0?"next":"prev",i(n,t))&&l(r,t)},u={off:s,on:function(e,t){return(a[e]||(a[e]=[])).push(t),s.bind(null,e,t)},fire:c,slide:function(e,t){if(!arguments.length)return o.indexOf(n);c("slide",i(o[e],t))&&l(e,t)},next:d.bind(null,1),prev:d.bind(null,-1),parent:r,slides:o,destroy:function(e){c("destroy",i(n,e)),a={}}};return(t||[]).forEach(function(e){e(u)}),n||l(0),u}}),t),o=e(r);const a=document.body,i=(...e)=>history.replaceState(...e),s="",c="presenter",l="next",d=["",c,l],u="bespoke-marp-",f=`data-${u}`,m=(e,{protocol:t,host:n,pathname:r,hash:o}=location)=>{const a=e.toString();return`${t}//${n}${r}${a?"?":""}${a}${o}`},g=()=>a.dataset.bespokeView,p=e=>new URLSearchParams(location.search).get(e),v=(e,t={})=>{const n={location,setter:i,...t},r=new URLSearchParams(n.location.search);for(const t of Object.keys(e)){const n=e[t];"string"==typeof n?r.set(t,n):r.delete(t)}try{n.setter({...window.history.state??{}},"",m(r,n.location))}catch(e){console.error(e)}},h=(()=>{const e="bespoke-marp";try{return localStorage.setItem(e,e),localStorage.removeItem(e),!0}catch{return!1}})(),y=e=>{try{return localStorage.getItem(e)}catch{return null}},b=(e,t)=>{try{return localStorage.setItem(e,t),!0}catch{return!1}},w=e=>{try{return localStorage.removeItem(e),!0}catch{return!1}},x=(e,t)=>{const n="aria-hidden";t?e.setAttribute(n,"true"):e.removeAttribute(n)},k=e=>{e.parent.classList.add(`${u}parent`),e.slides.forEach(e=>e.classList.add(`${u}slide`)),e.on("activate",t=>{const n=`${u}active`,r=t.slide,o=r.classList,a=!o.contains(n);if(e.slides.forEach(e=>{e.classList.remove(n),x(e,!0)}),o.add(n),x(r,!1),a){const e=`${n}-ready`;o.add(e),document.body.clientHeight,o.remove(e)}})},$=e=>{let t=0,n=0;Object.defineProperty(e,"fragments",{enumerable:!0,value:e.slides.map(e=>[null,...e.querySelectorAll("[data-marpit-fragment]")])});const r=r=>void 0!==e.fragments[t][n+r],o=(r,o)=>{t=r,n=o,e.fragments.forEach((e,t)=>{e.forEach((e,n)=>{if(null==e)return;const a=t<r||t===r&&n<=o;e.setAttribute(`${f}fragment`,(a?"":"in")+"active");const i=`${f}current-fragment`;t===r&&n===o?e.setAttribute(i,"current"):e.removeAttribute(i)})}),e.fragmentIndex=o;const a={slide:e.slides[r],index:r,fragments:e.fragments[r],fragmentIndex:o};e.fire("fragment",a)};e.on("next",({fragment:a=!0})=>{if(a){if(r(1))return o(t,n+1),!1;const a=t+1;e.fragments[a]&&o(a,0)}else{const r=e.fragments[t].length;if(n+1<r)return o(t,r-1),!1;const a=e.fragments[t+1];a&&o(t+1,a.length-1)}}),e.on("prev",({fragment:a=!0})=>{if(r(-1)&&a)return o(t,n-1),!1;const i=t-1;e.fragments[i]&&o(i,e.fragments[i].length-1)}),e.on("slide",({index:t,fragment:n})=>{let r=0;if(void 0!==n){const o=e.fragments[t];if(o){const{length:e}=o;r=-1===n?e-1:Math.min(Math.max(n,0),e-1)}}o(t,r)}),o(0,0)},E=document,L=()=>!(!E.fullscreenEnabled&&!E.webkitFullscreenEnabled),S=()=>!(!E.fullscreenElement&&!E.webkitFullscreenElement),P=e=>{e.fullscreen=()=>{L()&&(async()=>{S()?(E.exitFullscreen||E.webkitExitFullscreen)?.call(E):((e=E.body)=>{(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)})()})()},document.addEventListener("keydown",t=>{"f"!==t.key&&"F11"!==t.key||t.altKey||t.ctrlKey||t.metaKey||!L()||(e.fullscreen(),t.preventDefault())})},_=`${u}inactive`,T=(e=2e3)=>({parent:t,fire:n})=>{const r=t.classList,o=e=>n(`marp-${e?"":"in"}active`);let a;const i=()=>{a&&clearTimeout(a),a=setTimeout(()=>{r.add(_),o()},e),r.contains(_)&&(r.remove(_),o(!0))};for(const e of["mousedown","mousemove","touchend"])document.addEventListener(e,i);setTimeout(i,0)},I=["AUDIO","BUTTON","INPUT","SELECT","TEXTAREA","VIDEO"],M=e=>{e.parent.addEventListener("keydown",e=>{if(!e.target)return;const t=e.target;(I.includes(t.nodeName)||"true"===t.contentEditable)&&e.stopPropagation()})},O=e=>{window.addEventListener("load",()=>{for(const t of e.slides){const e=t.querySelector("marp-auto-scaling, [data-auto-scaling], [data-marp-fitting]");t.setAttribute(`${f}load`,e?"":"hideable")}})},A=({interval:e=250}={})=>t=>{document.addEventListener("keydown",e=>{if(" "===e.key&&e.shiftKey)t.prev();else if("ArrowLeft"===e.key||"ArrowUp"===e.key||"PageUp"===e.key)t.prev({fragment:!e.shiftKey});else if(" "!==e.key||e.shiftKey)if("ArrowRight"===e.key||"ArrowDown"===e.key||"PageDown"===e.key)t.next({fragment:!e.shiftKey});else if("End"===e.key)t.slide(t.slides.length-1,{fragment:-1});else{if("Home"!==e.key)return;t.slide(0)}else t.next();e.preventDefault()});let n,r,o=0;t.parent.addEventListener("wheel",a=>{let i=!1;const s=(e,t)=>{e&&(i=i||((e,t)=>((e,t)=>{const n="X"===t?"Width":"Height";return e[`client${n}`]<e[`scroll${n}`]})(e,t)&&((e,t)=>{const{overflow:n}=e,r=e[`overflow${t}`];return"auto"===n||"scroll"===n||"auto"===r||"scroll"===r})(getComputedStyle(e),t))(e,t)),e?.parentElement&&s(e.parentElement,t)};if(0!==a.deltaX&&s(a.target,"X"),0!==a.deltaY&&s(a.target,"Y"),i)return;a.preventDefault();const c=Math.sqrt(a.deltaX**2+a.deltaY**2);if(void 0!==a.wheelDelta){if(void 0===a.webkitForce&&Math.abs(a.wheelDelta)<40)return;if(a.deltaMode===a.DOM_DELTA_PIXEL&&c<4)return}else if(a.deltaMode===a.DOM_DELTA_PIXEL&&c<12)return;r&&clearTimeout(r),r=setTimeout(()=>{n=0},e);const l=Date.now()-o<e,d=c<=n;if(n=c,l||d)return;let u;(a.deltaX>0||a.deltaY>0)&&(u="next"),(a.deltaX<0||a.deltaY<0)&&(u="prev"),u&&(t[u](),o=Date.now())})},C=(e=`.${u}osc`)=>{const t=document.querySelector(e);if(!t)return()=>{};const n=(e,n)=>{t.querySelectorAll(`[${f}osc=${JSON.stringify(e)}]`).forEach(n)};return L()||n("fullscreen",e=>e.style.display="none"),h||n("presenter",e=>{e.disabled=!0,e.title="Presenter view is disabled due to restricted localStorage."}),e=>{t.addEventListener("click",t=>{if(t.target instanceof HTMLElement){const{bespokeMarpOsc:n}=t.target.dataset;n&&t.target.blur();const r={fragment:!t.shiftKey};"next"===n?e.next(r):"prev"===n?e.prev(r):"fullscreen"===n?e?.fullscreen():"presenter"===n&&e.openPresenterView()}}),e.parent.appendChild(t),e.on("activate",({index:t})=>{n("page",n=>n.textContent=`Page ${t+1} of ${e.slides.length}`)}),e.on("fragment",({index:t,fragments:r,fragmentIndex:o})=>{n("prev",e=>e.disabled=0===t&&0===o),n("next",n=>n.disabled=t===e.slides.length-1&&o===r.length-1)}),e.on("marp-active",()=>x(t,!1)),e.on("marp-inactive",()=>x(t,!0)),L()&&(e=>{for(const t of["","webkit"])E.addEventListener(t+"fullscreenchange",e)})(()=>n("fullscreen",e=>e.classList.toggle("exit",L()&&S())))}},D=e=>{window.addEventListener("message",t=>{if(t.origin!==window.origin)return;const[n,r]=t.data.split(":");if("navigate"===n){const[t,n]=r.split(",");let o=Number.parseInt(t,10),a=Number.parseInt(n,10)+1;a>=e.fragments[o].length&&(o+=1,a=0),e.slide(o,{fragment:a})}})};var N,B,q,K,F,j,V,U={exports:{}},X=(N||(N=1,U.exports=(B=["area","base","br","col","command","embed","hr","img","input","keygen","link","meta","param","source","track","wbr"],q=function(e){return String(e).replace(/[&<>"']/g,function(e){return"&"+K[e]+";"})},K={"&":"amp","<":"lt",">":"gt",'"':"quot","'":"apos"},F="dangerouslySetInnerHTML",j={className:"class",htmlFor:"for"},V={},function(e,t){var n=[],r="";t=t||{};for(var o=arguments.length;o-- >2;)n.push(arguments[o]);if("function"==typeof e)return t.children=n.reverse(),e(t);if(e){if(r+="<"+e,t)for(var a in t)!1!==t[a]&&null!=t[a]&&a!==F&&(r+=" "+(j[a]?j[a]:q(a))+'="'+q(t[a])+'"');r+=">"}if(-1===B.indexOf(e)){if(t[F])r+=t[F].__html;else for(;n.length;){var i=n.pop();if(i)if(i.pop)for(var s=i.length;s--;)n.push(i[s]);else r+=!0===V[i]?i:q(i)}r+=e?"</"+e+">":""}return V[r]=!0,r})),U.exports),H=e(X);const R=({children:e})=>H(null,null,...e),W=`${u}presenter-`,J={container:`${W}container`,dragbar:`${W}dragbar-container`,next:`${W}next`,nextContainer:`${W}next-container`,noteContainer:`${W}note-container`,noteWrapper:`${W}note-wrapper`,noteButtons:`${W}note-buttons`,infoContainer:`${W}info-container`,infoPage:`${W}info-page`,infoPageText:`${W}info-page-text`,infoPagePrev:`${W}info-page-prev`,infoPageNext:`${W}info-page-next`,noteButtonsBigger:`${W}note-bigger`,noteButtonsSmaller:`${W}note-smaller`,infoTime:`${W}info-time`,infoTimer:`${W}info-timer`},Y=e=>{const{title:t}=document;document.title="[Presenter view]"+(t?` - ${t}`:"");const n={},r=e=>(n[e]=n[e]||document.querySelector(`.${e}`),n[e]);document.body.appendChild((e=>{const t=document.createElement("div");return t.className=J.container,t.appendChild(e),t.insertAdjacentHTML("beforeend",H(R,null,H("div",{class:J.nextContainer},H("iframe",{class:J.next,src:"?view=next"})),H("div",{class:J.dragbar}),H("div",{class:J.noteContainer},H("div",{class:J.noteWrapper}),H("div",{class:J.noteButtons},H("button",{class:J.noteButtonsSmaller,tabindex:"-1",title:"Smaller notes font size"},"Smaller notes font size"),H("button",{class:J.noteButtonsBigger,tabindex:"-1",title:"Bigger notes font size"},"Bigger notes font size"))),H("div",{class:J.infoContainer},H("div",{class:J.infoPage},H("button",{class:J.infoPagePrev,tabindex:"-1",title:"Previous"},"Previous"),H("span",{class:J.infoPageText}),H("button",{class:J.infoPageNext,tabindex:"-1",title:"Next"},"Next")),H("time",{class:J.infoTime,title:"Current time"}),H("time",{class:J.infoTimer,title:"Timer"})))),t})(e.parent)),(e=>{let t=!1;r(J.dragbar).addEventListener("mousedown",()=>{t=!0,r(J.dragbar).classList.add("active")}),window.addEventListener("mouseup",()=>{t=!1,r(J.dragbar).classList.remove("active")}),window.addEventListener("mousemove",e=>{if(!t)return;const n=e.clientX/document.documentElement.clientWidth*100;r(J.container).style.setProperty("--bespoke-marp-presenter-split-ratio",`${Math.max(0,Math.min(100,n))}%`)}),r(J.nextContainer).addEventListener("click",()=>e.next());const n=r(J.next),o=(a=n,(e,t)=>a.contentWindow?.postMessage(`navigate:${e},${t}`,"null"===window.origin?"*":window.origin));var a;n.addEventListener("load",()=>{r(J.nextContainer).classList.add("active"),o(e.slide(),e.fragmentIndex),e.on("fragment",({index:e,fragmentIndex:t})=>o(e,t))});const i=document.querySelectorAll(".bespoke-marp-note");i.forEach(e=>{e.addEventListener("keydown",e=>e.stopPropagation()),r(J.noteWrapper).appendChild(e)}),e.on("activate",()=>i.forEach(t=>t.classList.toggle("active",t.dataset.index==e.slide())));let s=0;const c=e=>{s=Math.max(-5,s+e),r(J.noteContainer).style.setProperty("--bespoke-marp-note-font-scale",(1.2**s).toFixed(4))},l=()=>c(1),d=()=>c(-1),u=r(J.noteButtonsBigger),f=r(J.noteButtonsSmaller);u.addEventListener("click",()=>{u.blur(),l()}),f.addEventListener("click",()=>{f.blur(),d()}),document.addEventListener("keydown",e=>{"+"===e.key&&l(),"-"===e.key&&d()},!0),e.on("activate",({index:t})=>{r(J.infoPageText).textContent=`${t+1} / ${e.slides.length}`});const m=r(J.infoPagePrev),g=r(J.infoPageNext);m.addEventListener("click",t=>{m.blur(),e.prev({fragment:!t.shiftKey})}),g.addEventListener("click",t=>{g.blur(),e.next({fragment:!t.shiftKey})}),e.on("fragment",({index:t,fragments:n,fragmentIndex:r})=>{m.disabled=0===t&&0===r,g.disabled=t===e.slides.length-1&&r===n.length-1});let p=new Date;const v=()=>{const e=new Date,t=e=>`${Math.floor(e)}`.padStart(2,"0"),n=e.getTime()-p.getTime(),o=t(n/1e3%60),a=t(n/1e3/60%60),i=t(n/36e5%24);r(J.infoTime).textContent=e.toLocaleTimeString(),r(J.infoTimer).textContent=`${i}:${a}:${o}`};v(),setInterval(v,250),r(J.infoTimer).addEventListener("click",()=>{p=new Date})})(e)},z=e=>{if(!(e=>e.syncKey&&"string"==typeof e.syncKey)(e))throw new Error("The current instance of Bespoke.js is invalid for Marp bespoke presenter plugin.");Object.defineProperties(e,{openPresenterView:{enumerable:!0,value:G},presenterUrl:{enumerable:!0,get:Q}}),h&&document.addEventListener("keydown",t=>{"p"!==t.key||t.altKey||t.ctrlKey||t.metaKey||(t.preventDefault(),e.openPresenterView())})};function G(){const{max:e,floor:t}=Math,n=e(t(.85*window.innerWidth),640),r=e(t(.85*window.innerHeight),360);return window.open(this.presenterUrl,W+this.syncKey,`width=${n},height=${r},menubar=no,toolbar=no`)}function Q(){const e=new URLSearchParams(location.search);return e.set("view","presenter"),e.set("sync",this.syncKey),m(e)}const Z=e=>{const t=g();return t===l&&e.appendChild(document.createElement("span")),{[s]:z,[c]:Y,[l]:D}[t]},ee=e=>{e.on("activate",t=>{document.querySelectorAll(".bespoke-progress-parent > .bespoke-progress-bar").forEach(n=>{n.style.flexBasis=100*t.index/(e.slides.length-1)+"%"})})},te=e=>{const t=Number.parseInt(e,10);return Number.isNaN(t)?null:t},ne=(e={})=>{const t={history:!0,...e};return e=>{let n=!0;const r=e=>{const t=n;try{return n=!0,e()}finally{n=t}},o=(t={fragment:!0})=>{let n=t.fragment?te(p("f")||""):null;((t,n)=>{const{min:r,max:o}=Math,{fragments:a,slides:i}=e,s=o(0,r(t,i.length-1)),c=o(0,r(n||0,a[s].length-1));s===e.slide()&&c===e.fragmentIndex||e.slide(s,{fragment:c})})((()=>{if(location.hash){const[t]=location.hash.slice(1).split(":~:");if(/^\d+$/.test(t))return(te(t)??1)-1;const r=document.getElementById(t)||document.querySelector(`a[name="${CSS.escape(t)}"]`);if(r){const{length:t}=e.slides;for(let o=0;o<t;o+=1)if(e.slides[o].contains(r)){const t=e.fragments?.[o],a=r.closest("[data-marpit-fragment]");if(t&&a){const e=t.indexOf(a);e>=0&&(n=e)}return o}}}return 0})(),n)};e.on("fragment",({index:e,fragmentIndex:r})=>{n||v({f:0===r||r.toString()},{location:{...location,hash:`#${e+1}`},setter:(...e)=>t.history?history.pushState(...e):history.replaceState(...e)})}),setTimeout(()=>{o(),window.addEventListener("hashchange",()=>r(()=>{o({fragment:!1}),v({f:void 0})})),window.addEventListener("popstate",()=>{n||r(()=>o())}),n=!1},0)}},re=(e={})=>{const t=e.key||window.history.state?.marpBespokeSyncKey||Math.random().toString(36).slice(2),n=`bespoke-marp-sync-${t}`;var r;r={marpBespokeSyncKey:t},v({},{setter:(e,...t)=>i({...e,...r},...t)});const o=()=>{const e=y(n);return e?JSON.parse(e):Object.create(null)},a=e=>{const t=o(),r={...t,...e(t)};return b(n,JSON.stringify(r)),r},s=()=>{window.removeEventListener("pageshow",s),a(e=>({reference:(e.reference||0)+1}))};return e=>{s(),Object.defineProperty(e,"syncKey",{value:t,enumerable:!0});let r=!0;setTimeout(()=>{e.on("fragment",e=>{r&&a(()=>({index:e.index,fragmentIndex:e.fragmentIndex}))})},0),window.addEventListener("storage",t=>{if(t.key===n&&t.oldValue&&t.newValue){const n=JSON.parse(t.oldValue),o=JSON.parse(t.newValue);if(n.index!==o.index||n.fragmentIndex!==o.fragmentIndex)try{r=!1,e.slide(o.index,{fragment:o.fragmentIndex,forSync:!0})}finally{r=!0}}});const i=()=>{const{reference:e}=o();void 0===e||e<=1?w(n):a(()=>({reference:e-1}))};window.addEventListener("pagehide",e=>{e.persisted&&window.addEventListener("pageshow",s),i()}),e.on("destroy",i)}},{PI:oe,abs:ae,sqrt:ie,atan2:se}=Math,ce={passive:!0},le=({slope:e=-.7,swipeThreshold:t=30}={})=>n=>{let r;const o=n.parent,a=e=>{const t=o.getBoundingClientRect();return{x:e.pageX-(t.left+t.right)/2,y:e.pageY-(t.top+t.bottom)/2}};o.addEventListener("touchstart",({touches:e})=>{r=1===e.length?a(e[0]):void 0},ce),o.addEventListener("touchmove",e=>{if(r)if(1===e.touches.length){e.preventDefault();const t=a(e.touches[0]),n=t.x-r.x,o=t.y-r.y;r.delta=ie(ae(n)**2+ae(o)**2),r.radian=se(n,o)}else r=void 0}),o.addEventListener("touchend",o=>{if(r){if(r.delta&&r.delta>=t&&r.radian){const t=(r.radian-e+oe)%(2*oe)-oe;n[t<0?"next":"prev"](),o.stopPropagation()}r=void 0}},ce)},de=new Map;de.clear(),de.set("none",{backward:{both:void 0,incoming:void 0,outgoing:void 0},forward:{both:void 0,incoming:void 0,outgoing:void 0}});const ue={both:"",outgoing:"outgoing-",incoming:"incoming-"},fe={forward:"",backward:"-backward"},me=e=>`--marp-bespoke-transition-animation-${e}`,ge=e=>`--marp-transition-${e}`,pe=me("name"),ve=me("duration"),he=e=>new Promise(t=>{const n={},r=document.createElement("div"),o=e=>{r.remove(),t(e)};r.addEventListener("animationstart",()=>o(n)),Object.assign(r.style,{animationName:e,animationDuration:"1s",animationFillMode:"both",animationPlayState:"paused",position:"absolute",pointerEvents:"none"}),document.body.appendChild(r);const a=getComputedStyle(r).getPropertyValue(ge("duration"));a&&Number.parseFloat(a)>=0&&(n.defaultDuration=a),((e,t)=>{requestAnimationFrame(()=>{e.style.animationPlayState="running",requestAnimationFrame(()=>t(void 0))})})(r,o)}),ye=async e=>de.has(e)?de.get(e):(e=>{const t={},n=[];for(const[r,o]of Object.entries(ue))for(const[a,i]of Object.entries(fe)){const s=`marp-${o}transition${i}-${e}`;n.push(he(s).then(e=>{t[a]=t[a]||{},t[a][r]=e?{...e,name:s}:void 0}))}return Promise.all(n).then(()=>t)})(e).then(t=>(de.set(e,t),t)),be=e=>Object.values(e).flatMap(Object.values).every(e=>!e),we=(e,{type:t,backward:n})=>{const r=e[n?"backward":"forward"],o=(()=>{const e=r[t],n=e=>({[pe]:e.name});if(e)return n(e);if(r.both){const e=n(r.both);return"incoming"===t&&(e[me("direction")]="reverse"),e}})();return!o&&n?we(e,{type:t,backward:!1}):o||{[pe]:"__bespoke_marp_transition_no_animation__"}},xe=e=>{if(e)try{const t=JSON.parse(e);if((e=>{if("object"!=typeof e)return!1;const t=e;return"string"==typeof t.name&&(void 0===t.duration||"string"==typeof t.duration)})(t))return t}catch{}},ke="_tSId",$e="_tA",Ee="bespoke-marp-transition-warming-up",Le=window.matchMedia("(prefers-reduced-motion: reduce)"),Se="__bespoke_marp_transition_reduced_outgoing__",Pe="__bespoke_marp_transition_reduced_incoming__",_e={forward:{both:void 0,incoming:{name:Pe},outgoing:{name:Se}},backward:{both:void 0,incoming:{name:Pe},outgoing:{name:Se}}},Te=e=>{if(!document.startViewTransition)return;const t=t=>(void 0!==t&&(e._tD=t),e._tD);let n;t(!1),((...e)=>{CSS.registerProperty({name:ge("duration"),syntax:"<time>",inherits:!0,initialValue:"-1s"});const t=[...new Set(e).values()];return Promise.all(t.map(e=>ye(e))).then()})(...Array.from(document.querySelectorAll("section[data-transition], section[data-transition-back]")).flatMap(e=>[e.dataset.transition,e.dataset.transitionBack].flatMap(e=>{const t=xe(e);return[t?.name,t?.builtinFallback?`__builtin__${t.name}`:void 0]}).filter(e=>!!e))).then(()=>{document.querySelectorAll("style").forEach(e=>{e.innerHTML=e.innerHTML.replace(/--marp-transition-duration:[^;}]*[;}]/g,e=>e.slice(0,-1)+"!important"+e.slice(-1))})});const r=(n,{back:r,cond:o})=>a=>{const i=t();if(i)return!!a[$e]||!("object"!=typeof i||(i.skipTransition(),!a.forSync));if(!o(a))return!0;const s=e.slides[e.slide()],c=()=>a.back??r,l="data-transition"+(c()?"-back":""),d=s.querySelector(`section[${l}]`);if(!d)return!0;const u=xe(d.getAttribute(l)??void 0);return!u||((async(e,{builtinFallback:t=!0}={})=>{let n=await ye(e);if(be(n)){if(!t)return;return n=await ye(`__builtin__${e}`),be(n)?void 0:n}return n})(u.name,{builtinFallback:u.builtinFallback}).then(e=>{if(!e){t(!0);try{n(a)}finally{t(!1)}return}let r=e;Le.matches&&(console.warn("Use a constant animation to transition because preferring reduced motion by viewer has detected."),r=_e);const o=document.getElementById(ke);o&&o.remove();const i=document.createElement("style");i.id=ke,document.head.appendChild(i),((e,t)=>{const n=[`:root{${ge("direction")}:${t.backward?-1:1};}`,":root:has(.bespoke-marp-inactive){cursor:none;}"],r=t=>{const n=e[t].both?.defaultDuration||e[t].outgoing?.defaultDuration||e[t].incoming?.defaultDuration;return"forward"===t?n:n||r("forward")},o=t.duration||r(t.backward?"backward":"forward");void 0!==o&&n.push(`::view-transition-group(*){${ve}:${o};}`);const a=e=>Object.entries(e).map(([e,t])=>`${e}:${t};`).join("");return n.push(`::view-transition-old(root){${a(we(e,{...t,type:"outgoing"}))}}`,`::view-transition-new(root){${a(we(e,{...t,type:"incoming"}))}}`),n})(r,{backward:c(),duration:u.duration}).forEach(e=>i.sheet?.insertRule(e));const s=document.documentElement.classList;s.add(Ee);let l=!1;const d=()=>{l||(n(a),l=!0,s.remove(Ee))},f=()=>{t(!1),i.remove(),s.remove(Ee)};try{t(!0);const e=document.startViewTransition(d);t(e),e.finished.finally(f)}catch(e){console.error(e),d(),f()}}),!1)};e.on("prev",r(t=>e.prev({...t,[$e]:!0}),{back:!0,cond:e=>e.index>0&&!((e.fragment??1)&&n.fragmentIndex>0)})),e.on("next",r(t=>e.next({...t,[$e]:!0}),{cond:t=>t.index+1<e.slides.length&&!(n.fragmentIndex+1<n.fragments.length)})),setTimeout(()=>{e.on("slide",r(t=>e.slide(t.index,{...t,[$e]:!0}),{cond:t=>{const n=e.slide();return t.index!==n&&(t.back=t.index<n,!0)}}))},0),e.on("fragment",e=>{n=e})};let Ie;const Me=()=>(void 0===Ie&&(Ie="wakeLock"in navigator&&navigator.wakeLock),Ie),Oe=async()=>{const e=Me();if(e)try{return await e.request("screen")}catch(e){console.warn(e)}return null},Ae=async()=>{if(!Me())return;let e;const t=()=>{e&&"visible"===document.visibilityState&&Oe()};for(const e of["visibilitychange","fullscreenchange"])document.addEventListener(e,t);return e=await Oe(),e};((e=document.getElementById(":$p"))=>{(()=>{const e=p("view");a.dataset.bespokeView=e===l||e===c?e:""})();const t=(e=>{const t=p(e);return v({[e]:void 0}),t})("sync")||void 0;o.from(e,((...e)=>{const t=d.findIndex(e=>g()===e);return e.map(([e,n])=>e[t]&&n).filter(e=>e)})([[1,1,0],re({key:t})],[[1,1,1],Z(e)],[[1,1,0],M],[[1,1,1],k],[[1,0,0],T()],[[1,1,1],O],[[1,1,1],ne({history:!1})],[[1,1,0],A()],[[1,1,0],P],[[1,0,0],ee],[[1,1,0],le()],[[1,0,0],C()],[[1,0,0],Te],[[1,1,1],$],[[1,1,0],Ae]))})()}();</script></body></html>
